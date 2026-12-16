@@ -2,6 +2,13 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "/admin-ai",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/wp-json/autoelite/v1/cars/:id",
