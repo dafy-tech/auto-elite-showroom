@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://auto-elite-showroom.vercel.app/sitemap.xml
+Sitemap: https://auto-elite-showroom-eight.vercel.app/sitemap.xml
