@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AutoElite AI Studio — Ubah Tampilan dengan Gemini AI</title>
+  <style>
+    @font-face {
+      font-family: 'Playfair Display';
+      font-style: normal;
+      font-weight: 500 800;
+      font-display: swap;
+      src: url('/assets/fonts/playfair-display-700.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('/assets/fonts/plus-jakarta-sans-400.woff2') format('woff2');
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0b0d12;
+      --panel: #12151e;
+      --card: #181c27;
+      --border: rgba(255,255,255,0.11);
+      --gold: #e6bc5a;
+      --gold-btn: #c8962e;
+      --ink: #f4f4f5;
+      --muted: #a1a1aa;
+      --green: #22c55e;
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .studio-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #0d0f14;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .brand-title span { color: var(--gold); }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(230, 188, 90, 0.14);
+      border: 1px solid rgba(230, 188, 90, 0.35);
+      color: var(--gold);
+    }
+    .mode-pill.is-gemini {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #86efac;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 150ms ease, transform 120ms ease, border-color 150ms ease;
+    }
+    .btn:hover { background: #212736; border-color: rgba(255,255,255,0.22); }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: var(--gold-btn);
+      color: #0f1117;
+      border-color: transparent;
+    }
+    .btn-gold:hover { background: #d6a43a; }
+    .btn.is-active {
+      background: rgba(230, 188, 90, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+    .settings-drawer {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .settings-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .settings-body {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .settings-body.is-open { display: flex; }
+    .field-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .input, .select {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0d12;
+      color: #fff;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .help-note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .help-note a { color: var(--gold); }
+    .quick-wrap {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .quick-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--gold); }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 94%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--gold-btn);
+      color: #0f1117;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #f4f4f5;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .diff-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(11, 13, 18, 0.85);
+      border: 1px solid rgba(230, 188, 90, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .diff-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .diff-key { color: var(--muted); font-weight: 600; }
+    .diff-val {
+      color: var(--gold);
+      font-weight: 700;
+      text-align: right;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      word-break: break-word;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.4);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .diff-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .composer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #0d0f14;
+      display: flex;
+      gap: 8px;
+    }
+    .composer input { flex: 1; min-height: 44px; }
+    .preview-stage {
+      background: #171a22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      min-height: 0;
+      position: relative;
+    }
+    .preview-frame-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      transition: width 240ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .preview-frame-wrap.is-mobile {
+      width: 390px;
+      max-width: 100%;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    @media (max-width: 960px) {
+      .studio-shell { height: auto; min-height: 100vh; overflow: visible; }
+      .workspace { grid-template-columns: 1fr; }
+      .chat-log { max-height: 360px; }
+      .preview-stage { height: 75vh; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <h1 class="brand-title">Auto<span>Elite</span> AI Studio</h1>
+        <span id="mode-pill" class="mode-pill"><span class="dot"></span><span id="mode-pill-text">Mode Demo Instan</span></span>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="vp-desktop" class="btn is-active">Desktop</button>
+        <button type="button" id="vp-mobile" class="btn">Mobile 390px</button>
+        <button type="button" id="btn-undo" class="btn" disabled>Undo</button>
+        <button type="button" id="btn-export-json" class="btn">Export JSON</button>
+        <button type="button" id="btn-reset-all" class="btn">Reset Default</button>
+        <a href="/" class="btn btn-gold">Lihat Website Live</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="sidebar" aria-label="Panel Chat AI Studio">
+        <div class="settings-drawer">
+          <button type="button" id="toggle-settings" class="settings-toggle" aria-expanded="false">
+            <span>Pengaturan Gemini API Key (Opsional)</span>
+            <span id="settings-chevron">Buka</span>
+          </button>
+          <div id="settings-body" class="settings-body">
+            <div>
+              <label class="field-label" for="gemini-key-input">Gemini API Key (disimpan sementara di sesi browser ini saja)</label>
+              <input id="gemini-key-input" class="input" type="password" placeholder="AIza..." autocomplete="off" />
+            </div>
+            <div>
+              <label class="field-label" for="gemini-model-select">Model Gemini</label>
+              <select id="gemini-model-select" class="select">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat &amp; Seimbang)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (Presisi Tinggi)</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash (Alternatif Cepat)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="btn-save-key" class="btn btn-gold" style="flex:1;">Simpan Key Sesi</button>
+              <button type="button" id="btn-clear-key" class="btn">Hapus Key</button>
+            </div>
+            <p class="help-note">
+              Tanpa API key, studio tetap bisa dipakai dengan <strong>Mode Demo Instan</strong>. Ambil key gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> atau pasang <code>GEMINI_API_KEY</code> di Environment Variables Vercel. Untuk versi WordPress permanen ke database, gunakan menu <strong>AI Customizer</strong> di WP Admin tema <code>006-autoelite</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="quick-wrap">
+          <p class="quick-title">Perintah Cepat (Klik Langsung)</p>
+          <div class="quick-chips" id="quick-chips">
+            <button type="button" class="chip" data-prompt="Ubah tema jadi biru sapphire mewah">Tema Biru Sapphire</button>
+            <button type="button" class="chip" data-prompt="Ubah warna tema jadi hijau emerald">Tema Hijau Emerald</button>
+            <button type="button" class="chip" data-prompt="Ubah warna jadi merah rosso dan judul hero jadi Performa Sport Kelas Dunia">Nuansa Sporty Merah</button>
+            <button type="button" class="chip" data-prompt="Ganti nama brand jadi JogjaAuto">Ganti Brand -> JogjaAuto</button>
+            <button type="button" class="chip" data-prompt="Ganti nomor WhatsApp jadi 081299988877">Ubah Nomor WA</button>
+            <button type="button" class="chip" data-prompt="Reset tampilan ke default">Reset Default</button>
+          </div>
+        </div>
+
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+
+        <form id="chat-form" class="composer">
+          <label for="chat-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">Tulis perintah perubahan tampilan</label>
+          <input id="chat-input" class="input" type="text" placeholder="Contoh: Ubah warna jadi biru sapphire &amp; brand jadi JogjaAuto..." maxlength="500" autocomplete="off" />
+          <button id="chat-send" type="submit" class="btn btn-gold" style="min-height:44px;padding:0 16px;">Kirim</button>
+        </form>
+      </section>
+
+      <section class="preview-stage" aria-label="Pratinjau Website Live">
+        <div id="preview-wrap" class="preview-frame-wrap">
+          <iframe id="studio-preview" src="/" title="Pratinjau Live Website AutoElite"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'autoelite_ai_studio_overrides';
+      const SESSION_KEY = 'autoelite_gemini_session_key';
+      const FIELD_LABELS = {
+        brand_title: 'Nama Brand',
+        primary_color: 'Warna Utama',
+        hero_title: 'Judul Hero',
+        hero_desc: 'Deskripsi Hero',
+        hero_btn1_text: 'Tombol Hero 1',
+        hero_btn2_text: 'Tombol Hero 2',
+        header_cta_text: 'Tombol Header',
+        cta_title: 'Judul CTA Bawah',
+        cta_desc: 'Deskripsi CTA Bawah',
+        footer_desc: 'Deskripsi Footer',
+        dealer_address: 'Alamat Showroom',
+        phone_number: 'Nomor Telepon',
+        business_hours: 'Jam Operasional',
+        wa_number: 'Nomor WhatsApp',
+      };
+
+      let currentOverrides = {};
+      const historyStack = [];
+      let hasServerKey = false;
+
+      const chatLog = document.getElementById('chat-log');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatSend = document.getElementById('chat-send');
+      const previewFrame = document.getElementById('studio-preview');
+      const previewWrap = document.getElementById('preview-wrap');
+      const modePill = document.getElementById('mode-pill');
+      const modePillText = document.getElementById('mode-pill-text');
+      const keyInput = document.getElementById('gemini-key-input');
+      const modelSelect = document.getElementById('gemini-model-select');
+      const undoBtn = document.getElementById('btn-undo');
+
+      function loadSavedOverrides() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          currentOverrides = raw ? JSON.parse(raw) : {};
+          if (!currentOverrides || typeof currentOverrides !== 'object') currentOverrides = {};
+        } catch {
+          currentOverrides = {};
+        }
+      }
+
+      function saveOverrides(nextObj, pushHistory) {
+        if (pushHistory) {
+          historyStack.push(JSON.parse(JSON.stringify(currentOverrides)));
+          undoBtn.disabled = historyStack.length === 0;
+        }
+        currentOverrides = nextObj;
+        try {
+          if (Object.keys(currentOverrides).length === 0) {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem('autoelite_live_theme_color');
+          } else {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentOverrides));
+            if (currentOverrides.primary_color) {
+              localStorage.setItem('autoelite_live_theme_color', currentOverrides.primary_color);
+            }
+          }
+        } catch {}
+        syncPreview(currentOverrides, Object.keys(currentOverrides).length === 0);
+      }
+
+      function syncPreview(overrides, isReset) {
+        if (!previewFrame || !previewFrame.contentWindow) return;
+        if (isReset) {
+          previewFrame.contentWindow.postMessage({ type: 'AUTOELITE_AI_RESET' }, window.location.origin);
+        } else {
+          previewFrame.contentWindow.postMessage({ type: 'AUTOELITE_AI_PREVIEW', overrides }, window.location.origin);
+        }
+      }
+
+      function getSessionKey() {
+        try { return sessionStorage.getItem(SESSION_KEY) || ''; } catch { return ''; }
+      }
+
+      function updateModeBadge() {
+        const active = Boolean(getSessionKey() || hasServerKey);
+        modePill.classList.toggle('is-gemini', active);
+        modePillText.textContent = active ? 'Gemini API Aktif' : 'Mode Demo Instan';
+      }
+
+      function appendUserMessage(text) {
+        const el = document.createElement('div');
+        el.className = 'msg msg-user';
+        el.textContent = text;
+        chatLog.appendChild(el);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function appendAiMessage(reply, opts) {
+        const wrap = document.createElement('div');
+        wrap.className = 'msg msg-ai';
+
+        if (opts && opts.meta) {
+          const meta = document.createElement('div');
+          meta.className = 'msg-meta';
+          meta.textContent = opts.meta;
+          wrap.appendChild(meta);
+        }
+
+        const p = document.createElement('div');
+        p.textContent = reply;
+        wrap.appendChild(p);
+
+        if (opts && opts.warning) {
+          const warn = document.createElement('div');
+          warn.style.cssText = 'margin-top:6px;font-size:11px;color:#fbbf24;';
+          warn.textContent = opts.warning;
+          wrap.appendChild(warn);
+        }
+
+        const changes = (opts && opts.changes) || {};
+        const keys = Object.keys(changes);
+        if ((opts && opts.reset) || keys.length > 0) {
+          const box = document.createElement('div');
+          box.className = 'diff-box';
+
+          if (opts.reset) {
+            const row = document.createElement('div');
+            row.className = 'diff-row';
+            const k = document.createElement('span');
+            k.className = 'diff-key';
+            k.textContent = 'Aksi';
+            const v = document.createElement('span');
+            v.className = 'diff-val';
+            v.textContent = 'Reset semua tampilan ke default';
+            row.appendChild(k);
+            row.appendChild(v);
+            box.appendChild(row);
+          } else {
+            keys.forEach((key) => {
+              const row = document.createElement('div');
+              row.className = 'diff-row';
+              const k = document.createElement('span');
+              k.className = 'diff-key';
+              k.textContent = FIELD_LABELS[key] || key;
+              const v = document.createElement('span');
+              v.className = 'diff-val';
+              if (key === 'primary_color') {
+                const sw = document.createElement('span');
+                sw.className = 'swatch';
+                sw.style.background = changes[key];
+                v.appendChild(sw);
+              }
+              v.appendChild(document.createTextNode(String(changes[key])));
+              row.appendChild(k);
+              row.appendChild(v);
+              box.appendChild(row);
+            });
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'diff-actions';
+
+          const applyBtn = document.createElement('button');
+          applyBtn.type = 'button';
+          applyBtn.className = 'btn btn-gold';
+          applyBtn.style.flex = '1';
+          applyBtn.textContent = opts.reset ? 'Reset Sekarang' : 'Terapkan ke Website';
+          applyBtn.addEventListener('click', () => {
+            if (opts.reset) {
+              saveOverrides({}, true);
+              applyBtn.textContent = 'Sudah Direset';
+            } else {
+              const merged = Object.assign({}, currentOverrides, changes);
+              saveOverrides(merged, true);
+              applyBtn.textContent = 'Diterapkan ke Live';
+            }
+            applyBtn.disabled = true;
+          });
+
+          const previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'btn';
+          previewBtn.textContent = 'Coba Preview';
+          previewBtn.addEventListener('click', () => {
+            if (opts.reset) syncPreview({}, true);
+            else syncPreview(Object.assign({}, currentOverrides, changes), false);
+          });
+
+          actions.appendChild(applyBtn);
+          actions.appendChild(previewBtn);
+          box.appendChild(actions);
+          wrap.appendChild(box);
+        }
+
+        chatLog.appendChild(wrap);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      async function sendPrompt(promptText) {
+        const clean = String(promptText || '').trim();
+        if (!clean) return;
+        appendUserMessage(clean);
+        chatInput.value = '';
+        chatSend.disabled = true;
+        chatSend.textContent = '...';
+
+        try {
+          const resp = await fetch('/api/ai-customizer', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              prompt: clean,
+              currentConfig: currentOverrides,
+              apiKey: getSessionKey(),
+              model: modelSelect.value,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            appendAiMessage(data.error || 'Terjadi kendala memproses perintah AI.', { meta: 'Error' });
+          } else {
+            const label = data.mode === 'gemini' ? `Gemini AI (${data.model})` : 'AutoElite AI (Mode Demo Instan)';
+            appendAiMessage(data.reply, {
+              meta: label,
+              changes: data.changes,
+              reset: data.reset,
+              warning: data.warning,
+            });
+            // Automatically show instant live preview in right iframe
+            if (data.reset) {
+              syncPreview({}, true);
+            } else if (data.changes && Object.keys(data.changes).length > 0) {
+              syncPreview(Object.assign({}, currentOverrides, data.changes), false);
+            }
+          }
+        } catch (err) {
+          appendAiMessage('Gagal menghubungi endpoint /api/ai-customizer. Periksa koneksi lalu coba lagi.', { meta: 'Koneksi' });
+        } finally {
+          chatSend.disabled = false;
+          chatSend.textContent = 'Kirim';
+        }
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendPrompt(chatInput.value);
+      });
+
+      document.querySelectorAll('#quick-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => sendPrompt(btn.getAttribute('data-prompt')));
+      });
+
+      const toggleSettingsBtn = document.getElementById('toggle-settings');
+      const settingsBody = document.getElementById('settings-body');
+      const settingsChevron = document.getElementById('settings-chevron');
+      toggleSettingsBtn.addEventListener('click', () => {
+        const open = !settingsBody.classList.contains('is-open');
+        settingsBody.classList.toggle('is-open', open);
+        toggleSettingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        settingsChevron.textContent = open ? 'Tutup' : 'Buka';
+      });
+
+      document.getElementById('btn-save-key').addEventListener('click', () => {
+        const val = keyInput.value.trim();
+        try {
+          if (val) sessionStorage.setItem(SESSION_KEY, val);
+          else sessionStorage.removeItem(SESSION_KEY);
+        } catch {}
+        updateModeBadge();
+        appendAiMessage(val ? 'Gemini API Key tersimpan untuk sesi browser ini. Perintah berikutnya akan diproses langsung oleh Google Gemini.' : 'API Key dikosongkan. Kembali ke Mode Demo Instan.', { meta: 'Pengaturan' });
+      });
+
+      document.getElementById('btn-clear-key').addEventListener('click', () => {
+        keyInput.value = '';
+        try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+        updateModeBadge();
+      });
+
+      const vpDesktop = document.getElementById('vp-desktop');
+      const vpMobile = document.getElementById('vp-mobile');
+      vpDesktop.addEventListener('click', () => {
+        previewWrap.classList.remove('is-mobile');
+        vpDesktop.classList.add('is-active');
+        vpMobile.classList.remove('is-active');
+      });
+      vpMobile.addEventListener('click', () => {
+        previewWrap.classList.add('is-mobile');
+        vpMobile.classList.add('is-active');
+        vpDesktop.classList.remove('is-active');
+      });
+
+      undoBtn.addEventListener('click', () => {
+        if (historyStack.length === 0) return;
+        const prev = historyStack.pop();
+        undoBtn.disabled = historyStack.length === 0;
+        saveOverrides(prev, false);
+        appendAiMessage('Perubahan terakhir berhasil di-undo.', { meta: 'Rollback' });
+      });
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        saveOverrides({}, true);
+        appendAiMessage('Seluruh tampilan dikembalikan ke default Champagne Gold.', { meta: 'Reset' });
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(currentOverrides, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'autoelite-theme-overrides.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      previewFrame.addEventListener('load', () => {
+        if (Object.keys(currentOverrides).length > 0) {
+          syncPreview(currentOverrides, false);
+        }
+      });
+
+      loadSavedOverrides();
+      const savedKey = getSessionKey();
+      if (savedKey) keyInput.value = savedKey;
+
+      fetch('/api/ai-customizer')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((info) => {
+          if (info && info.has_server_key) hasServerKey = true;
+          updateModeBadge();
+        })
+        .catch(() => updateModeBadge());
+
+      appendAiMessage('Halo Admin! Ketik perintah seperti "Ubah tema jadi biru sapphire" atau "Ganti brand jadi JogjaAuto" untuk langsung mengubah tampilan website di kanan secara real-time. Anda bisa klik tombol cepat di atas atau masukkan Gemini API Key di Pengaturan.', { meta: 'AutoElite AI Studio' });
+    })();
+  </script>
+</body>
+</html>

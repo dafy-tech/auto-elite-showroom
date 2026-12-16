@@ -1940,6 +1940,8 @@ function initLiveThemeSwitcher() {
         });
     }
 
+    window.__aeApplyLiveColor = applyLiveThemeColor;
+
     try {
         const savedLiveColor = localStorage.getItem('autoelite_live_theme_color');
         if (savedLiveColor) {
@@ -1948,6 +1950,8 @@ function initLiveThemeSwitcher() {
             switcherToggle.style.color = getAccentOnDark(defaultPrimary);
         }
     } catch (e) {}
+
+    initAiStudioLiveBridge();
 }
 
 function animateStatCounter(el) {
@@ -2182,6 +2186,112 @@ function initSingleCarInteractiveDetail() {
             });
         }
     }
+}
+
+function applyAiStudioOverrides(overrides) {
+    if (!overrides || typeof overrides !== 'object') return;
+
+    function setBtnLabelKeepIcon(selector, text) {
+        if (!text) return;
+        document.querySelectorAll(selector).forEach(el => {
+            const icon = el.querySelector('i');
+            el.textContent = '';
+            if (icon) {
+                el.appendChild(icon);
+                el.appendChild(document.createTextNode(' ' + text));
+            } else {
+                el.textContent = text;
+            }
+        });
+    }
+
+    if (overrides.primary_color && /^#[0-9a-fA-F]{6}$/.test(overrides.primary_color)) {
+        const hex = overrides.primary_color.toLowerCase();
+        if (typeof window.__aeApplyLiveColor === 'function') {
+            window.__aeApplyLiveColor(hex, false);
+        } else {
+            document.documentElement.style.setProperty('--color-primary', hex);
+        }
+    }
+
+    if (overrides.brand_title) {
+        const brand = String(overrides.brand_title).trim();
+        document.querySelectorAll('.navbar-brand span, footer .heading-font').forEach(el => {
+            el.textContent = brand;
+        });
+    }
+    if (overrides.hero_title) {
+        const h1 = document.querySelector('.hero-bg h1');
+        if (h1) h1.textContent = overrides.hero_title;
+    }
+    if (overrides.hero_desc) {
+        const desc = document.querySelector('.hero-desc');
+        if (desc) desc.textContent = overrides.hero_desc;
+    }
+    if (overrides.hero_btn1_text) setBtnLabelKeepIcon('.hero-cta-btn1', overrides.hero_btn1_text);
+    if (overrides.hero_btn2_text) setBtnLabelKeepIcon('.hero-cta-btn2', overrides.hero_btn2_text);
+    if (overrides.header_cta_text) {
+        document.querySelectorAll('.nav-header-cta-text').forEach(el => { el.textContent = overrides.header_cta_text; });
+    }
+    if (overrides.cta_title) {
+        const el = document.querySelector('.bottom-cta-title');
+        if (el) el.textContent = overrides.cta_title;
+    }
+    if (overrides.cta_desc) {
+        const el = document.querySelector('.bottom-cta-desc');
+        if (el) el.textContent = overrides.cta_desc;
+    }
+    if (overrides.footer_desc) {
+        document.querySelectorAll('.footer-about-text').forEach(el => { el.textContent = overrides.footer_desc; });
+    }
+    if (overrides.dealer_address) {
+        document.querySelectorAll('.footer-contact-address').forEach(el => { el.textContent = overrides.dealer_address; });
+    }
+    if (overrides.phone_number) {
+        document.querySelectorAll('.footer-contact-phone').forEach(el => { el.textContent = overrides.phone_number; });
+    }
+    if (overrides.business_hours) {
+        document.querySelectorAll('.footer-contact-hours').forEach(el => { el.textContent = overrides.business_hours; });
+    }
+    if (overrides.wa_number) {
+        const wa = String(overrides.wa_number).replace(/[^0-9]/g, '');
+        if (wa.length >= 9) {
+            const conc = document.getElementById('ae-wa-concierge');
+            if (conc) conc.setAttribute('data-wa-number', wa);
+            const ctaWa = document.getElementById('btn-cta-whatsapp');
+            if (ctaWa) ctaWa.href = 'https://api.whatsapp.com/send?phone=' + wa + '&text=' + encodeURIComponent('Halo, saya tertarik konsultasi unit mobil mewah.');
+            document.querySelectorAll('.ae-wa-direct-link').forEach(a => {
+                a.href = 'https://api.whatsapp.com/send?phone=' + wa + '&text=' + encodeURIComponent('Halo, saya tertarik konsultasi unit mobil mewah.');
+            });
+        }
+    }
+}
+
+function initAiStudioLiveBridge() {
+    try {
+        const saved = localStorage.getItem('autoelite_ai_studio_overrides');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+                applyAiStudioOverrides(parsed);
+            }
+        }
+    } catch (e) {}
+
+    window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin) return;
+        const msg = event.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'AUTOELITE_AI_PREVIEW' && msg.overrides) {
+            applyAiStudioOverrides(msg.overrides);
+        } else if (msg.type === 'AUTOELITE_AI_RESET') {
+            try {
+                localStorage.removeItem('autoelite_ai_studio_overrides');
+                localStorage.removeItem('autoelite_live_theme_color');
+            } catch (e) {}
+            window.location.reload();
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
