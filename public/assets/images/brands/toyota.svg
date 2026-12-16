@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="toyota-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e5e7eb"/>
+      <stop offset="100%" stop-color="#9ca3af"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#toyota-silver)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer Ellipse -->
+    <ellipse cx="150" cy="100" rx="135" ry="85" stroke-width="15"/>
+    <!-- Top Horizontal Ellipse (Crossbar) -->
+    <ellipse cx="150" cy="68" rx="80" ry="28" stroke-width="12"/>
+    <!-- Center Vertical Ellipse (T-Stem) -->
+    <ellipse cx="150" cy="100" rx="36" ry="76" stroke-width="12"/>
+  </g>
+</svg>

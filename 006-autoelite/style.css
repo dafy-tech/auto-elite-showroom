@@ -1,0 +1,1202 @@
+/*
+Theme Name: 006 AutoElite
+Theme URI: https://jasapembuatanwebsitesalesmobil.co.id
+Author: jasa pembuatan website sales mobil
+Author URI: https://jasapembuatanwebsitesalesmobil.co.id
+Description: Tema kustom untuk Dealer Mobil Mewah AutoElite dengan desain modern, responsif, katalog mobil dengan filter pencarian interaktif, galeri foto mobil, dan fitur multi-tema.
+Version: 1.2.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: autoelite
+Tags: automotive, luxury cars, Responsive Layout, custom-theme, one-page, multi-theme
+*/
+
+:root {
+    --color-primary: #c8962e;
+    --color-primary-hover: #a8791d;
+    --color-on-primary: #0f1117;
+    --color-accent-on-light: #8f620a;
+    --color-accent-on-dark: #e6bc5a;
+    --color-text-accent: #8f620a;
+
+    --surface-dark: #0d0f14;
+    --surface-dark-elevated: #151923;
+    --surface-dark-border: rgba(255, 255, 255, 0.09);
+    --surface-light: #faf8f5;
+    --surface-light-alt: #f3efe8;
+    --surface-card: #ffffff;
+    --surface-border: #e7e1d7;
+
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+
+    /* Legacy variable aliases for backward compatibility */
+    --bs-gold: var(--color-primary);
+    --bs-dark-gold: var(--color-primary-hover);
+    --bs-dark-bg: var(--surface-dark);
+    --bs-dark-text: var(--text-primary);
+    --bg: var(--surface-light);
+    --surface: var(--surface-card);
+    --accent: var(--color-primary);
+    --accent-dark: var(--color-primary-hover);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--surface-light);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.heading-font {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Skip to content link (WCAG 2.4.1) */
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 100;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.skip-to-content:focus {
+    left: 16px;
+}
+
+/* Accessible keyboard focus indicators (WCAG 2.4.7 & 2.4.11) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    scroll-margin-top: 96px;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Unified luxury dark & light surface helpers */
+.ae-dark-section {
+    background-color: var(--surface-dark);
+    color: #f4f4f5;
+}
+
+.ae-dark-card {
+    background-color: var(--surface-dark-elevated);
+    border: 1px solid var(--surface-dark-border);
+    color: #f4f4f5;
+}
+
+.ae-light-section {
+    background-color: var(--surface-light);
+}
+
+/* Contrast-aware accent ink (light background default vs dark container override) */
+.text-gold {
+    color: var(--color-accent-on-light) !important;
+}
+
+.ae-dark-section .text-gold,
+.ae-dark-card .text-gold,
+.stats-card .text-gold,
+header .text-gold,
+footer .text-gold,
+.hero-bg .text-gold,
+.bottom-cta-section .text-gold,
+#reviewModal .text-gold {
+    color: var(--color-accent-on-dark) !important;
+}
+
+.bg-gold-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover)) !important;
+}
+
+.border-gold {
+    border-color: var(--color-primary) !important;
+}
+
+/* Hero Banner (LCP image rendered via eager <img> in section-hero.php) */
+.hero-bg {
+    background-color: var(--surface-dark);
+    min-height: 560px;
+}
+
+/* Car Cards */
+.car-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 2px 12px rgba(15, 17, 23, 0.06);
+    border: 1px solid var(--surface-border);
+    background: var(--surface-card);
+}
+
+.car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(15, 17, 23, 0.11);
+    border-color: rgba(200, 150, 46, 0.45);
+}
+
+/* Feature Circle Icon */
+.feature-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    margin: 0 auto 20px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: 0 6px 16px rgba(15, 17, 23, 0.08);
+}
+
+/* Primary & Secondary Buttons (auto contrast-safe) */
+.btn-primary-custom {
+    background: var(--color-primary);
+    color: var(--color-on-primary) !important;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.btn-primary-custom:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 17, 23, 0.18);
+    color: var(--color-on-primary) !important;
+}
+
+.btn-secondary-custom {
+    background: transparent;
+    border: 1.5px solid var(--color-accent-on-light);
+    color: var(--color-accent-on-light);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    font-weight: 600;
+}
+
+.btn-secondary-custom:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary) !important;
+}
+
+.ae-dark-section .btn-secondary-custom,
+.hero-bg .btn-secondary-custom,
+.bottom-cta-section .btn-secondary-custom {
+    border-color: var(--color-accent-on-dark);
+    color: var(--color-accent-on-dark);
+}
+
+.ae-dark-section .btn-secondary-custom:hover,
+.hero-bg .btn-secondary-custom:hover,
+.bottom-cta-section .btn-secondary-custom:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary) !important;
+}
+
+/* Navbar Link Underline */
+.nav-link-custom {
+    position: relative;
+    color: #e4e4e7 !important;
+    font-weight: 500;
+}
+
+.nav-link-custom:hover {
+    color: var(--color-accent-on-dark) !important;
+}
+
+.nav-link-custom::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent-on-dark);
+    transition: width 0.25s ease;
+}
+
+.nav-link-custom:hover::after {
+    width: 100%;
+}
+
+/* Stats & Promo Dark Cards */
+.stats-card {
+    background: var(--surface-dark-elevated);
+    color: #f4f4f5;
+    border: 1px solid var(--surface-dark-border);
+    border-radius: 16px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(230, 188, 90, 0.35);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+    background: var(--surface-card);
+    border-radius: 16px;
+    border: 1px solid var(--surface-border);
+    box-shadow: 0 2px 10px rgba(15, 17, 23, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(15, 17, 23, 0.10);
+}
+
+/* Brand Logos */
+.brand-image {
+    width: 132px;
+    height: 60px;
+    object-fit: contain;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.brand-image:hover {
+    transform: scale(1.06);
+}
+
+.section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-primary), transparent);
+}
+
+.car-item.hidden {
+    display: none !important;
+}
+
+/* Modal Gallery */
+.gallery-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-image.active {
+    display: block;
+    opacity: 1;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+    border-color: var(--color-primary);
+    transform: scale(1.04);
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(13, 15, 20, 0.65);
+    color: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    z-index: 10;
+}
+
+.gallery-nav:hover {
+    background: rgba(13, 15, 20, 0.9);
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+.hover-text-gold:hover {
+    color: var(--color-accent-on-dark) !important;
+}
+
+/* Tactile Press Feedback (Apple-grade 0.96 scale on pointer-down, excluding disabled) */
+.btn-primary-custom:not(:disabled):active,
+.btn-secondary-custom:not(:disabled):active,
+.ae-wa-cta-btn:not(:disabled):active,
+.ae-wa-fab:not(:disabled):active,
+.ae-cat-pill:active,
+.sim-dp-preset:active,
+.sim-tenor-btn:active {
+    transform: scale(0.96);
+    transition: transform 120ms ease-out;
+}
+
+/* Crisp subtle 1px image outline */
+.ae-img-outline {
+    outline: 1px solid rgba(0, 0, 0, 0.08);
+    outline-offset: -1px;
+}
+
+/* Category Quick-Filter Pills */
+.ae-cat-pill {
+    background: #ffffff;
+    color: #3f3f46;
+    border: 1px solid #dfd8cc;
+    transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.ae-cat-pill:hover {
+    border-color: var(--color-primary);
+    color: var(--color-accent-on-light);
+}
+
+.ae-cat-pill.is-active {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+}
+
+/* Wishlist & Compare active button states */
+.ae-wishlist-btn {
+    transition: background-color 150ms ease-out, transform 150ms ease-out, color 150ms ease-out;
+}
+
+.ae-wishlist-btn.is-saved {
+    background: #be123c;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.ae-compare-btn.is-selected {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary) !important;
+}
+
+/* Credit Simulator Sliders & Active Pills */
+.ae-range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 999px;
+    background: #e2dcd0;
+    cursor: pointer;
+}
+
+.ae-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 17, 23, 0.28);
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+}
+
+.ae-range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.ae-range-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 17, 23, 0.28);
+    cursor: pointer;
+}
+
+.sim-dp-preset,
+.sim-tenor-btn {
+    transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.sim-dp-preset.is-active,
+.sim-tenor-btn.is-active {
+    background: var(--color-primary) !important;
+    color: var(--color-on-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+/* Prominent Emerald WhatsApp CTA Buttons (Inline / Simulator / Single Car / Bottom CTA) */
+.ae-wa-cta-btn {
+    background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+
+.ae-wa-cta-btn:hover {
+    background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(21, 128, 61, 0.34);
+    color: #ffffff !important;
+}
+
+/* VIP Floating WhatsApp Concierge Widget (Larger & Compelling) */
+.ae-wa-concierge {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.ae-wa-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 9px 22px 9px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 14px 34px rgba(21, 128, 61, 0.38), 0 4px 12px rgba(13, 15, 20, 0.22);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms ease-out;
+}
+
+.ae-wa-fab:hover {
+    background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(21, 128, 61, 0.44), 0 6px 16px rgba(13, 15, 20, 0.26);
+}
+
+.ae-wa-fab-icon-wrap {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.ae-wa-fab-status {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #4ade80;
+    border: 2px solid #15803d;
+}
+
+.ae-wa-fab-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.ae-wa-fab-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.ae-wa-fab-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 2px;
+}
+
+/* VIP WhatsApp Expandable Popover Panel */
+.ae-wa-panel {
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    border-radius: 24px;
+    background: #ffffff;
+    border: 1px solid #e7e1d7;
+    box-shadow: 0 24px 60px rgba(13, 15, 20, 0.28);
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ae-wa-panel-head {
+    background: linear-gradient(135deg, #0d0f14 0%, #15251c 100%);
+    color: #ffffff;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ae-wa-agent-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ae-wa-agent-avatar {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #15803d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.ae-wa-online-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #4ade80;
+    border: 2px solid #0d0f14;
+}
+
+.ae-wa-agent-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+
+.ae-wa-agent-sub {
+    font-size: 11.5px;
+    color: #a7f3d0;
+    margin: 2px 0 0;
+}
+
+.ae-wa-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 150ms ease-out;
+}
+
+.ae-wa-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ae-wa-panel-body {
+    padding: 16px;
+    background: #faf8f5;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ae-wa-welcome-bubble {
+    background: #ffffff;
+    border: 1px solid #e7e1d7;
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #27272a;
+    line-height: 1.5;
+}
+
+.ae-wa-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ae-wa-topic-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e7e1d7;
+    color: #18181b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.ae-wa-topic-btn i {
+    color: #15803d;
+    width: 18px;
+    text-align: center;
+}
+
+.ae-wa-topic-btn:hover {
+    border-color: #15803d;
+    background: #f0fdf4;
+}
+
+.ae-wa-quick-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #dfd8cc;
+    border-radius: 14px;
+    padding: 5px 6px 5px 12px;
+}
+
+.ae-wa-quick-form input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    color: #18181b;
+    min-width: 0;
+}
+
+.ae-wa-quick-form input:focus {
+    outline: none;
+}
+
+.ae-wa-send-inline {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 0;
+    background: #15803d;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease-out;
+}
+
+.ae-wa-send-inline:hover {
+    background: #166534;
+}
+
+.ae-wa-direct-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #0d0f14;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease-out;
+}
+
+.ae-wa-direct-link:hover {
+    background: #1c212e;
+    color: #ffffff;
+}
+
+/* Floating Compare Dock */
+.ae-compare-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 44;
+    max-width: calc(100vw - 24px);
+}
+
+.ae-compare-dock-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: rgba(13, 15, 20, 0.94);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 10px 14px;
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+}
+
+.ae-compare-dock-slots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ae-compare-slot-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    font-weight: 600;
+    color: #f4f4f5;
+}
+
+.ae-compare-slot-chip img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ae-compare-slot-remove {
+    background: transparent;
+    border: 0;
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.ae-compare-slot-remove:hover {
+    color: #ffffff;
+}
+
+.ae-compare-dock-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Saved Garage (Wishlist) Slide-Over Drawer */
+.ae-wishlist-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 410px;
+    z-index: 55;
+    background: #ffffff;
+    border-left: 1px solid #e7e1d7;
+    box-shadow: -16px 0 48px rgba(13, 15, 20, 0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Guarantee component & icon display rules never override .hidden, without breaking responsive utilities (hidden md:flex, hidden lg:flex) */
+.ae-wishlist-drawer.hidden,
+.ae-wa-panel.hidden,
+.ae-compare-dock.hidden,
+.fas.hidden,
+.far.hidden,
+.fab.hidden {
+    display: none !important;
+}
+
+/* ============================================================================
+ * LUXURY MOTION SYSTEM (GPU-Composited: transform & opacity only, 0% bounce)
+ * - Scroll progress rail, sticky header elevation, staggered upward scroll reveals
+ * - Smooth drawer/modal/popover/accordion transitions + reduced-motion safety
+ * ============================================================================ */
+.ae-scroll-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent-on-dark));
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+    z-index: 60;
+}
+
+header.site-header-sticky {
+    transition: background-color 240ms ease-out, box-shadow 240ms ease-out, border-color 240ms ease-out;
+}
+
+header.site-header-sticky.is-scrolled {
+    background-color: rgba(10, 12, 17, 0.98) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+    border-bottom-color: rgba(200, 150, 46, 0.25);
+}
+
+/* Live WIB Showroom Status Pill */
+.ae-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f4f4f5;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+}
+
+.ae-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
+    flex-shrink: 0;
+}
+
+.ae-live-dot.is-closed {
+    background: var(--color-accent-on-dark);
+}
+
+/* Back-to-Top Floating Button with Circular Scroll Progress Ring */
+.ae-back-to-top {
+    position: fixed;
+    bottom: 16px;
+    left: 68px;
+    z-index: 39;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(21, 25, 35, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--color-accent-on-dark);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 28px rgba(13, 15, 20, 0.34);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+    transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1), transform 240ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms ease-out;
+}
+
+@media (min-width: 768px) {
+    .ae-back-to-top {
+        bottom: 24px;
+        left: 84px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+.ae-back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ae-back-to-top:hover {
+    background: #1b2130;
+    transform: translate3d(0, -2px, 0) scale(1.04);
+}
+
+.ae-back-to-top:active {
+    transform: translate3d(0, 0, 0) scale(0.94);
+}
+
+.ae-btt-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.ae-btt-arrow {
+    position: relative;
+    z-index: 1;
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ae-back-to-top:hover .ae-btt-arrow {
+    transform: translateY(-2px);
+}
+
+/* Smooth FAQ Accordion (Grid Row Transition) */
+.faq-body-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms cubic-bezier(0.2, 0, 0, 1), opacity 240ms ease-out;
+    opacity: 0;
+}
+
+.faq-item.is-open .faq-body-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.faq-body-inner {
+    overflow: hidden;
+}
+
+/* Single Car Detail Interactive Tabs */
+.ae-detail-tab-btn {
+    position: relative;
+    transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.ae-detail-tab-btn.is-active {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+}
+
+/* Catalog live-fetch subtle loading state */
+#car-grid.is-loading {
+    opacity: 0.55;
+    transition: opacity 180ms ease-out;
+}
+
+/* Theme switch suppression (prevents smeared color transitions) */
+html.ae-theme-switching *,
+html.ae-theme-switching *::before,
+html.ae-theme-switching *::after {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Subtle breathing pulse on live open dot */
+    @keyframes ae-live-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+        60% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+    }
+    .ae-live-dot:not(.is-closed) {
+        animation: ae-live-pulse 2.4s ease-out infinite;
+    }
+
+    /* Hero text & CTA subtle upward glide (hero LCP <img> stays instant with 0ms render delay) */
+    @keyframes ae-hero-rise {
+        from { transform: translate3d(0, 14px, 0); }
+        to { transform: translate3d(0, 0, 0); }
+    }
+    .ae-hero-stagger-1 { animation: ae-hero-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) 0ms both; }
+    .ae-hero-stagger-2 { animation: ae-hero-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both; }
+    .ae-hero-stagger-3 { animation: ae-hero-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
+    .ae-hero-stagger-4 { animation: ae-hero-rise 580ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+
+    /* Staggered Upward Scroll Reveal (applied progressively ONLY to below-the-fold elements) */
+    .ae-reveal-pending {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+    }
+
+    .ae-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--ae-delay, 0ms),
+                    transform 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--ae-delay, 0ms);
+    }
+
+    /* Staggered upward entrance for dynamically filtered/loaded car cards */
+    @keyframes ae-card-stagger-up {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+    .ae-card-enter {
+        animation: ae-card-stagger-up 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--ae-delay, 0ms) both;
+    }
+
+    /* Smooth slide-in for Wishlist Drawer */
+    @keyframes ae-drawer-in {
+        from {
+            opacity: 0.4;
+            transform: translate3d(100%, 0, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+    .ae-wishlist-drawer:not(.hidden) {
+        animation: ae-drawer-in 340ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    /* Smooth scale-up from bottom-right for VIP WhatsApp Popover */
+    @keyframes ae-wa-panel-in {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+    .ae-wa-panel:not(.hidden) {
+        animation: ae-wa-panel-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    /* Smooth bottom glide for Compare Dock */
+    @keyframes ae-dock-in {
+        from {
+            opacity: 0;
+            transform: translate3d(-50%, 24px, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+    .ae-compare-dock:not(.hidden) {
+        animation: ae-dock-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    /* Smooth dialog entrance for all modals (scale 0.98 -> 1 + 10px rise) */
+    @keyframes ae-modal-dialog-in {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0) scale(0.98);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+    #carDetailModal:not(.hidden) > div,
+    #testDriveModal:not(.hidden) > div,
+    #reviewModal:not(.hidden) > div,
+    #ae-compare-modal:not(.hidden) > div {
+        animation: ae-modal-dialog-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    /* Smooth tab panel swap (4px rise) */
+    @keyframes ae-tab-panel-in {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 6px, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+    .ae-tab-panel:not(.hidden) {
+        animation: ae-tab-panel-in 220ms ease-out both;
+    }
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, p, img, iframe, table {
+        max-width: 100%;
+        word-break: break-word;
+    }
+
+    .ae-wa-concierge {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .ae-wa-fab {
+        min-height: 56px;
+        padding: 7px 16px 7px 8px;
+        gap: 9px;
+    }
+
+    .ae-wa-fab-icon-wrap {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .ae-wa-fab-title {
+        font-size: 13.5px;
+    }
+
+    .ae-wa-fab-sub {
+        font-size: 10.5px;
+    }
+
+    .ae-compare-dock {
+        bottom: 84px;
+        width: calc(100vw - 24px);
+    }
+
+    .ae-compare-dock-inner {
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

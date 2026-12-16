@@ -1,0 +1,326 @@
+
+.autoelite-view-switcher {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    margin-left: 12px;
+    vertical-align: middle;
+}
+
+.autoelite-view-switcher .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    line-height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.autoelite-view-switcher .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+}
+
+.autoelite-view-switcher .button.active,
+.autoelite-view-switcher .button.button-primary {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #f59e0b !important;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25) !important;
+}
+
+.autoelite-view-switcher .button:not(.active):hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.column-thumbnail {
+    width: 70px;
+}
+.autoelite-table-thumb-wrap {
+    width: 60px;
+    height: 42px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #0f172a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.autoelite-table-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.autoelite-badge-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+#autoelite-mobil-grid-wrap {
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.autoelite-mobil-grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 1440px) {
+    .autoelite-mobil-grid-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .autoelite-mobil-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .autoelite-mobil-grid-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+.autoelite-admin-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+}
+
+.autoelite-admin-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+.autoelite-admin-card.is-selected {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4), 0 8px 20px rgba(0, 0, 0, 0.08);
+    background: #fffdfa;
+}
+
+.autoelite-card-media {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+.autoelite-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.autoelite-admin-card:hover .autoelite-card-img {
+    transform: scale(1.06);
+}
+
+.autoelite-card-check {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    border-radius: 6px;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+.autoelite-card-check input[type="checkbox"] {
+    margin: 0 !important;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    accent-color: #f59e0b;
+}
+
+.autoelite-card-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.autoelite-card-badge.category {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(4px);
+    color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.autoelite-card-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.autoelite-card-title {
+    margin: 0 0 6px 0 !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+}
+
+.autoelite-card-title a {
+    color: #0f172a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.autoelite-card-title a:hover {
+    color: #d97706;
+}
+
+.autoelite-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.autoelite-card-actions .action-btn {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.autoelite-card-actions .action-btn .dashicons {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+    line-height: 13px;
+}
+
+.autoelite-card-actions .edit-btn:hover { color: #2563eb; }
+.autoelite-card-actions .quick-edit-btn:hover { color: #0284c7; }
+.autoelite-card-actions .trash-btn:hover { color: #dc2626; }
+.autoelite-card-actions .view-btn:hover { color: #059669; }
+
+.autoelite-card-meta-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.autoelite-price-tag {
+    font-size: 16px;
+    font-weight: 800;
+    color: #b45309;
+    letter-spacing: -0.2px;
+}
+
+.autoelite-year-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.autoelite-card-meta-extra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+}
+
+.autoelite-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 5px;
+}
+
+.autoelite-meta-pill .dashicons {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+    line-height: 12px;
+    color: #94a3b8;
+}
+
+.autoelite-grid-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #64748b;
+}
+
+.autoelite-grid-empty .dashicons {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+    color: #94a3b8;
+}

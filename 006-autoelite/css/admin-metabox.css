@@ -1,0 +1,270 @@
+/**
+ * AutoElite - Custom Post Type Mobil Meta Box Styling
+ * Theme: Light Luxury (Clean White with Gold Accents)
+ */
+
+/* ==========================================================================
+   1. WordPress Postbox Wrapper Override (Light Luxury)
+   ========================================================================== */
+#autoelite_mobil_specs {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+    margin-top: 20px !important;
+    margin-bottom: 24px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#autoelite_mobil_specs:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04) !important;
+}
+
+#autoelite_mobil_specs .postbox-header {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 14px 22px !important;
+}
+
+#autoelite_mobil_specs .postbox-header h2,
+#autoelite_mobil_specs .hndle {
+    color: #0f172a !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#autoelite_mobil_specs .postbox-header .handle-actions button .dashicons {
+    color: #64748b !important;
+}
+
+#autoelite_mobil_specs .postbox-header .handle-actions button:hover .dashicons {
+    color: #f59e0b !important;
+}
+
+#autoelite_mobil_specs .inside {
+    padding: 24px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+}
+
+/* ==========================================================================
+   2. Meta Box Container & Banner (Light Amber)
+   ========================================================================== */
+.autoelite-metabox-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.autoelite-metabox-banner {
+    background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.autoelite-metabox-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.autoelite-metabox-brand .brand-crown {
+    font-size: 18px;
+}
+
+.autoelite-metabox-brand .brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #92400e;
+    text-transform: uppercase;
+}
+
+.autoelite-metabox-tagline {
+    margin: 0;
+    font-size: 12.5px;
+    color: #78350f;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   3. Card Sectioning (Sub-Card 1, 2, 3)
+   ========================================================================== */
+.autoelite-metabox-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.autoelite-metabox-card:hover {
+    border-color: #cbd5e1;
+    background: #fcfdfe;
+}
+
+.autoelite-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.header-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b45309;
+    flex-shrink: 0;
+}
+
+.header-icon-wrap .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.header-title {
+    margin: 0 0 2px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.2px;
+}
+
+.header-subtitle {
+    margin: 0;
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+/* ==========================================================================
+   4. Form Grid Layouts
+   ========================================================================== */
+.autoelite-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 20px;
+}
+
+.autoelite-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 20px;
+}
+
+.autoelite-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 20px;
+}
+
+@media (max-width: 1200px) {
+    .autoelite-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .autoelite-grid-3,
+    .autoelite-grid-4,
+    .autoelite-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   5. Form Fields, Labels, Inputs & Selects
+   ========================================================================== */
+.autoelite-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.autoelite-form-field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.autoelite-form-field label .field-icon {
+    font-size: 14px;
+}
+
+.autoelite-form-field label .req-star {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.autoelite-input,
+.autoelite-select {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    color: #0f172a !important;
+    padding: 10px 14px !important;
+    font-size: 13.5px !important;
+    min-height: 42px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.autoelite-input::placeholder {
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+}
+
+.autoelite-input:hover,
+.autoelite-select:hover {
+    border-color: #94a3b8 !important;
+}
+
+.autoelite-input:focus,
+.autoelite-select:focus {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2) !important;
+    outline: none !important;
+    background: #ffffff !important;
+}
+
+.autoelite-select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    padding: 8px 12px !important;
+}
+
+.field-hint {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.4;
+    margin-top: 2px;
+}
