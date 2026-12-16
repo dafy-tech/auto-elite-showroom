@@ -11,7 +11,7 @@ if ( empty( $brand_text ) ) {
 }
 $privacy_url = function_exists( 'get_privacy_policy_url' ) && get_privacy_policy_url() ? get_privacy_policy_url() : ( $home_prefix . '#kontak' );
 ?>
-    <footer class="ae-dark-section bg-[#0d0f14] text-zinc-100 pt-8 pb-24 md:pt-12 md:pb-10 border-t border-white/10">
+    <footer class="ae-dark-section bg-[#0d0f14] text-zinc-100 pt-8 pb-32 md:pt-12 md:pb-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-5 lg:gap-10 mb-5 md:mb-8">
                 <div class="col-span-2 lg:col-span-1">
@@ -159,14 +159,14 @@ $privacy_url = function_exists( 'get_privacy_policy_url' ) && get_privacy_policy
     </div>
 
     <button id="ae-back-to-top" type="button" class="ae-back-to-top" aria-label="Kembali ke atas halaman" title="Kembali ke Atas" aria-hidden="true" tabindex="-1">
-        <svg class="ae-btt-ring-svg" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.2"></circle>
-            <circle id="ae-btt-ring" cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95" transform="rotate(-90 24 24)"></circle>
-        </svg>
-        <svg class="ae-btt-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 19V5"></path>
-            <path d="M6 11l6-6 6 6"></path>
-        </svg>
+        <span class="ae-btt-icon" aria-hidden="true">
+            <svg class="ae-btt-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"></path>
+                <path d="M5.5 11.5L12 5l6.5 6.5"></path>
+            </svg>
+        </span>
+        <span class="ae-btt-label">Ke Atas</span>
+        <span class="ae-btt-track" aria-hidden="true"><span id="ae-btt-bar" class="ae-btt-bar"></span></span>
     </button>
 
     <?php wp_footer(); ?>
