@@ -20,11 +20,18 @@
 }
 
 .ae-ai-studio-wrap,
-.ae-ai-studio-wrap *,
+.ae-ai-studio-wrap *:not(.dashicons):not(.dashicons-before),
 .ae-ai-frontend-root,
-.ae-ai-frontend-root * {
+.ae-ai-frontend-root *:not(.dashicons):not(.dashicons-before) {
     box-sizing: border-box;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.ae-ai-studio-wrap .dashicons,
+.ae-ai-studio-wrap .dashicons-before::before,
+.ae-ai-frontend-root .dashicons,
+.ae-ai-frontend-root .dashicons-before::before {
+    font-family: dashicons !important;
 }
 
 .ae-ai-studio-wrap {
