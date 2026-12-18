@@ -127,7 +127,7 @@ function autoelite_enqueue_scripts() {
     if ( file_exists( $app_css_path ) ) {
         // Inline the tiny ~10.6KB gzipped compiled bundle (Tailwind + Theme + Sprite Icon rules) for zero CSS RTT
         if ( ! is_admin() && ! is_customize_preview() ) {
-            wp_register_style( 'autoelite-style', false, array(), '1.5.5' );
+            wp_register_style( 'autoelite-style', false, array(), '1.5.6' );
             wp_enqueue_style( 'autoelite-style' );
             $inline_css = file_get_contents( $app_css_path );
             if ( is_string( $inline_css ) && '' !== $inline_css ) {
@@ -138,7 +138,7 @@ function autoelite_enqueue_scripts() {
                 'autoelite-style',
                 get_template_directory_uri() . $app_css_rel,
                 array(),
-                '1.5.5'
+                '1.5.6'
             );
         }
     } else {
@@ -146,7 +146,7 @@ function autoelite_enqueue_scripts() {
             'autoelite-style',
             get_stylesheet_uri(),
             array(),
-            '1.5.5'
+            '1.5.6'
         );
     }
 
@@ -155,7 +155,7 @@ function autoelite_enqueue_scripts() {
         'autoelite-main-js',
         get_template_directory_uri() . $main_js_rel,
         array(),
-        '1.5.5',
+        '1.5.6',
         true
     );
 
