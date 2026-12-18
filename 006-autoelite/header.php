@@ -154,9 +154,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                     </a>
                 </div>
 
-                <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center space-x-5 xl:space-x-7">
                     <a class="nav-link-custom nav-link-home text-sm font-medium tracking-wide text-zinc-200 transition-colors" href="<?php echo esc_url( $home_url ); ?>"><?php echo esc_html( get_theme_mod( 'autoelite_nav_home_label', 'Beranda' ) ); ?></a>
                     <a class="nav-link-custom nav-link-cars text-sm font-medium tracking-wide text-zinc-200 transition-colors" href="<?php echo esc_url( $home_prefix . '#mobil' ); ?>"><?php echo esc_html( get_theme_mod( 'autoelite_nav_cars_label', 'Mobil' ) ); ?></a>
+                    <a class="nav-link-custom text-sm font-medium tracking-wide text-zinc-200 transition-colors" href="<?php echo esc_url( $home_prefix . '#simulasi-kredit' ); ?>">Simulasi Kredit</a>
                     <a class="nav-link-custom nav-link-about text-sm font-medium tracking-wide text-zinc-200 transition-colors" href="<?php echo esc_url( $home_prefix . '#tentang' ); ?>"><?php echo esc_html( get_theme_mod( 'autoelite_nav_about_label', 'Tentang Kami' ) ); ?></a>
                     <a class="nav-link-custom nav-link-location text-sm font-medium tracking-wide text-zinc-200 transition-colors" href="<?php echo esc_url( $home_prefix . '#lokasi' ); ?>"><?php echo esc_html( get_theme_mod( 'autoelite_nav_location_label', 'Lokasi' ) ); ?></a>
                     <a class="nav-link-custom nav-link-testi text-sm font-medium tracking-wide text-zinc-200 transition-colors" href="<?php echo esc_url( $home_prefix . '#testimoni' ); ?>"><?php echo esc_html( get_theme_mod( 'autoelite_nav_testi_label', 'Testimoni' ) ); ?></a>
