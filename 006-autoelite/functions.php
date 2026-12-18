@@ -183,8 +183,8 @@ function autoelite_enqueue_admin_assets( $hook_suffix ) {
         wp_enqueue_style(
             'autoelite-admin-dashboard-css',
             get_template_directory_uri() . '/css/admin-dashboard.css',
-            array(),
-            '1.0.0'
+            array( 'dashicons' ),
+            '1.5.7'
         );
     }
 
@@ -245,6 +245,7 @@ add_filter( 'upload_dir', 'autoelite_custom_images_asset_upload_dir' );
 
 require_once get_template_directory() . '/inc/seo-performance.php';
 require_once get_template_directory() . '/inc/dynamic-api.php';
+require_once get_template_directory() . '/inc/role-access.php';
 require_once get_template_directory() . '/inc/cpt-mobil.php';
 require_once get_template_directory() . '/inc/cpt-testimoni.php';
 require_once get_template_directory() . '/inc/admin-dashboard.php';
@@ -271,14 +272,6 @@ function autoelite_cpt_mobil_archive_query( $query ) {
     }
 }
 add_action( 'pre_get_posts', 'autoelite_cpt_mobil_archive_query' );
-
-function autoelite_editor_customizer_capability() {
-    $editor = get_role( 'editor' );
-    if ( $editor && ! $editor->has_cap( 'edit_theme_options' ) ) {
-        $editor->add_cap( 'edit_theme_options' );
-    }
-}
-add_action( 'admin_init', 'autoelite_editor_customizer_capability' );
 
 function autoelite_update_sample_page_content() {
     if ( get_option( 'autoelite_sample_page_updated_v2' ) ) {

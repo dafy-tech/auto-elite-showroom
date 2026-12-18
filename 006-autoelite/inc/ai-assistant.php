@@ -710,7 +710,7 @@ function autoelite_ai_validate_plan( $raw_json_text ) {
 	}
 
 	$valid_css = '';
-	if ( ! empty( $data['custom_css'] ) && is_string( $data['custom_css'] ) ) {
+	if ( current_user_can( 'manage_options' ) && ! empty( $data['custom_css'] ) && is_string( $data['custom_css'] ) ) {
 		$valid_css = autoelite_ai_sanitize_custom_css( $data['custom_css'] );
 	}
 
@@ -829,8 +829,8 @@ function autoelite_ai_apply_plan( $plan, $summary_label = '' ) {
 		}
 	}
 
-	// 2. Apply custom CSS if provided
-	if ( isset( $plan['custom_css'] ) && '' !== trim( (string) $plan['custom_css'] ) ) {
+	// 2. Apply custom CSS if provided (strictly Administrator only)
+	if ( current_user_can( 'manage_options' ) && isset( $plan['custom_css'] ) && '' !== trim( (string) $plan['custom_css'] ) ) {
 		$snapshot['had_css']  = true;
 		$snapshot['prev_css'] = (string) get_option( 'autoelite_ai_custom_css', '' );
 		$new_css              = autoelite_ai_sanitize_custom_css( $plan['custom_css'] );
@@ -973,7 +973,7 @@ function autoelite_ai_rollback_snapshot( $snapshot_id = '' ) {
 		}
 	}
 
-	if ( ! empty( $snap['had_css'] ) ) {
+	if ( ! empty( $snap['had_css'] ) && current_user_can( 'manage_options' ) ) {
 		update_option( 'autoelite_ai_custom_css', (string) ( $snap['prev_css'] ?? '' ), false );
 	}
 
@@ -1116,11 +1116,15 @@ function autoelite_ai_ajax_chat() {
 		wp_send_json_error( array( 'message' => 'Anda tidak memiliki izin untuk mengubah tampilan website.' ), 403 );
 	}
 
-	$api_key = autoelite_ai_get_api_key();
+	$api_key    = autoelite_ai_get_api_key();
+	$can_manage = current_user_can( 'manage_options' );
 	if ( '' === $api_key ) {
+		$empty_msg = $can_manage
+			? 'API Key Gemini belum diatur. Klik tombol "Pengaturan Gemini API" di kanan atas untuk memasukkan API Key dari Google AI Studio.'
+			: 'API Key Gemini belum diatur oleh Administrator. Hubungi Administrator showroom untuk mengaktifkan AI Studio.';
 		wp_send_json_error( array(
-			'message'     => 'API Key Gemini belum diatur. Klik tombol "Pengaturan API" di kanan atas untuk memasukkan API Key dari Google AI Studio.',
-			'needs_setup' => true,
+			'message'     => $empty_msg,
+			'needs_setup' => $can_manage,
 		), 400 );
 	}
 
@@ -1139,15 +1143,19 @@ function autoelite_ai_ajax_chat() {
 		}
 	}
 
+	$css_rule = $can_manage
+		? "4. Gunakan `custom_css` HANYA jika pengguna meminta perubahan gaya visual yang tidak dicakup `theme_mods` (misalnya ukuran font, radius sudut, menyembunyikan elemen tertentu, warna latar spesifik). Kosongkan string `custom_css` jika tidak diperlukan.\n"
+		: "4. Pengguna saat ini berstatus Editor (bukan Administrator): SELALU kosongkan string `custom_css` dan hanya ubah `theme_mods` atau katalog mobil.\n";
+
 	$context = autoelite_ai_build_site_context();
 	$system_instruction =
 		"Kamu adalah AutoElite AI Studio, asisten desain dan konten profesional untuk pemilik website dealer mobil WordPress tema 006-AutoElite.\n"
-		. "Tugasmu membantu pemilik website mengubah tampilan (warna, teks, promo, kontak, FAQ, Tentang Kami, CSS ringan) atau mengelola katalog unit mobil tanpa perlu menghubungi jasa pembuatan website.\n\n"
+		. "Tugasmu membantu pengelola website mengubah tampilan (warna, teks, promo, kontak, FAQ, Tentang Kami) atau mengelola katalog unit mobil tanpa perlu menghubungi jasa pembuatan website.\n\n"
 		. "ATURAN WAJIB:\n"
 		. "1. Selalu jawab dengan bahasa Indonesia yang sopan, ringkas, jelas, dan membantu.\n"
 		. "2. Hanya gunakan key yang ada di daftar ALLOWLIST berikut untuk array `theme_mods`. Jangan pernah mengarang key baru.\n"
 		. "3. Jika mengubah warna tema, gunakan kode HEX 6 digit yang elegan dan kontras baik (contoh: #c8962e, #1d4ed8, #047857, #be123c, #6d28d9) pada `autoelite_primary_color`.\n"
-		. "4. Gunakan `custom_css` HANYA jika pengguna meminta perubahan gaya visual yang tidak dicakup `theme_mods` (misalnya ukuran font, radius sudut, menyembunyikan elemen tertentu, warna latar spesifik). Kosongkan string `custom_css` jika tidak diperlukan.\n"
+		. $css_rule
 		. "5. Jika pengguna meminta menambah unit mobil baru, isi `cars_to_create`. Jika mengubah harga/judul/badge mobil yang sudah ada, gunakan `post_id` dari daftar mobil saat ini ke `cars_to_update`.\n"
 		. "6. Jika pengguna hanya bertanya atau berdiskusi tanpa meminta perubahan, kosongkan `theme_mods`, `custom_css`, `cars_to_create`, dan `cars_to_update`.\n\n"
 		. "SETTING WEBSITE SAAT INI (JSON):\n" . wp_json_encode( $context['current_mods'] ) . "\n\n"
@@ -1239,8 +1247,8 @@ add_action( 'wp_ajax_autoelite_ai_rollback', 'autoelite_ai_ajax_rollback' );
 function autoelite_ai_ajax_clear_css() {
 	check_ajax_referer( 'autoelite_ai_nonce', 'nonce' );
 
-	if ( ! current_user_can( 'edit_theme_options' ) ) {
-		wp_send_json_error( array( 'message' => 'Akses ditolak.' ), 403 );
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_send_json_error( array( 'message' => 'Hanya Administrator yang dapat mengelola atau menghapus Custom CSS AI.' ), 403 );
 	}
 
 	delete_option( 'autoelite_ai_custom_css' );
@@ -1282,19 +1290,21 @@ function autoelite_ai_add_admin_bar_button( $wp_admin_bar ) {
 add_action( 'admin_bar_menu', 'autoelite_ai_add_admin_bar_button', 85 );
 
 function autoelite_ai_get_js_config() {
+	$can_manage = current_user_can( 'manage_options' );
 	return array(
 		'ajax_url'      => admin_url( 'admin-ajax.php' ),
 		'nonce'         => wp_create_nonce( 'autoelite_ai_nonce' ),
 		'home_url'      => home_url( '/' ),
 		'studio_url'    => admin_url( 'admin.php?page=autoelite-ai-studio' ),
 		'has_key'       => '' !== autoelite_ai_get_api_key(),
-		'masked_key'    => autoelite_ai_get_masked_key(),
-		'from_constant' => autoelite_ai_is_key_from_constant(),
+		'masked_key'    => $can_manage ? autoelite_ai_get_masked_key() : '',
+		'from_constant' => $can_manage ? autoelite_ai_is_key_from_constant() : false,
 		'model'         => autoelite_ai_get_model(),
 		'models'        => autoelite_ai_get_supported_models(),
-		'can_manage'    => current_user_can( 'manage_options' ),
+		'can_manage'    => $can_manage,
+		'role'          => $can_manage ? 'admin' : 'editor',
 		'history'       => autoelite_ai_get_history_summary(),
-		'has_css'       => '' !== trim( (string) get_option( 'autoelite_ai_custom_css', '' ) ),
+		'has_css'       => $can_manage && '' !== trim( (string) get_option( 'autoelite_ai_custom_css', '' ) ),
 	);
 }
 
@@ -1440,8 +1450,19 @@ function autoelite_ai_render_admin_page() {
 					<span class="dashicons dashicons-superhero-alt" aria-hidden="true"></span>
 				</div>
 				<div>
-					<h1>AutoElite AI Studio</h1>
-					<p>Ubah warna, teks, promo, kontak, FAQ, hingga katalog mobil lewat chat Gemini AI &mdash; tanpa perlu menunggu developer.</p>
+					<h1>
+						AutoElite AI Studio
+						<span class="ae-ai-status-pill <?php echo $can_manage ? 'is-ready' : ''; ?>" style="margin-left:8px;vertical-align:middle;font-size:11px;<?php echo $can_manage ? '' : 'background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);'; ?>">
+							<?php echo $can_manage ? 'Mode Administrator (Penuh)' : 'Mode Editor (Konten & Katalog)'; ?>
+						</span>
+					</h1>
+					<p>
+						<?php if ( $can_manage ) : ?>
+							Akses penuh Administrator: ubah warna, teks, promo, kontak, FAQ, katalog mobil, Custom CSS, dan atur Gemini API Key.
+						<?php else : ?>
+							Akses Editor: ubah teks, promo, warna tema, kontak, FAQ, dan katalog mobil via chat AI (API Key &amp; Custom CSS dikelola Administrator).
+						<?php endif; ?>
+					</p>
 				</div>
 			</div>
 			<div class="ae-ai-topbar-right">
@@ -1479,8 +1500,13 @@ function autoelite_ai_render_admin_page() {
 				<?php if ( ! $has_key ) : ?>
 					<div class="ae-ai-setup-banner" id="ae-ai-empty-key-banner">
 						<div>
-							<strong>Langkah Pertama: Masukkan Gemini API Key Anda</strong>
-							<p>Dapatkan API Key gratis/berbayar dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>, lalu tempelkan di Pengaturan API. Kunci disimpan aman di server dan tidak pernah dibagikan ke pengunjung.</p>
+							<?php if ( $can_manage ) : ?>
+								<strong>Langkah Pertama (Administrator): Masukkan Gemini API Key Anda</strong>
+								<p>Dapatkan API Key gratis/berbayar dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>, lalu tempelkan di Pengaturan API. Kunci disimpan aman di server dan tidak pernah dibagikan ke pengunjung.</p>
+							<?php else : ?>
+								<strong>Menunggu Aktivasi Gemini API Key oleh Administrator</strong>
+								<p>Pengaturan API Key hanya tersedia untuk akun <strong>Administrator</strong>. Hubungi Administrator showroom agar mengaktifkan koneksi Gemini, atau lanjutkan edit katalog langsung melalui menu <strong>Daftar Mobil</strong> dan <strong>Edit Tampilan</strong>.</p>
+							<?php endif; ?>
 						</div>
 						<?php if ( $can_manage ) : ?>
 							<button type="button" class="ae-ai-btn ae-ai-btn-primary ae-ai-trigger-settings">Atur API Key Sekarang</button>
@@ -1553,7 +1579,9 @@ function autoelite_ai_render_admin_page() {
 								<h3>Snapshot Perubahan AI</h3>
 								<p>Setiap kali AI menerapkan perubahan, versi sebelumnya tersimpan otomatis agar Anda selalu bisa kembali dengan 1 klik.</p>
 							</div>
-							<button type="button" id="ae-ai-clear-css-btn" class="ae-ai-btn ae-ai-btn-ghost">Bersihkan Custom CSS AI</button>
+							<?php if ( $can_manage ) : ?>
+								<button type="button" id="ae-ai-clear-css-btn" class="ae-ai-btn ae-ai-btn-ghost">Bersihkan Custom CSS AI</button>
+							<?php endif; ?>
 						</div>
 						<div id="ae-ai-history-list" class="ae-ai-history-list"></div>
 					</div>

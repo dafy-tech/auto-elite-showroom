@@ -23,8 +23,195 @@
     box-sizing: border-box;
 }
 
+.autoelite-admin-wrap .dashicons,
+.autoelite-admin-wrap .dashicons-before::before {
+    font-family: dashicons !important;
+}
+
 .autoelite-admin-wrap .text-gold {
     color: #FFD700 !important;
+}
+
+.autoelite-admin-wrap .text-sky {
+    color: #7dd3fc !important;
+}
+
+.autoelite-hero-banner--editor {
+    background: linear-gradient(135deg, #0b1220 0%, #0f1d35 52%, #0c2642 100%);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.autoelite-hero-banner--editor::before {
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+}
+
+.autoelite-brand-badge--editor {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+}
+
+.autoelite-hero-banner--editor .autoelite-hero-meta .meta-tag i {
+    color: #38bdf8;
+}
+
+.autoelite-btn-editor-primary {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff !important;
+    border: none;
+    box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+}
+
+.autoelite-btn-editor-primary:hover {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
+    color: #ffffff !important;
+}
+
+.autoelite-btn-editor-outline {
+    background: rgba(56, 189, 248, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc !important;
+}
+
+.autoelite-btn-editor-outline:hover {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+    color: #ffffff !important;
+}
+
+.stat-icon .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #1e293b;
+}
+
+.action-card-icon .dashicons {
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+    color: #e6bc5a;
+}
+
+.autoelite-action-card--editor:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.16);
+}
+
+.autoelite-action-card--editor .action-card-icon .dashicons {
+    color: #38bdf8;
+}
+
+.card-link-text--editor {
+    color: #7dd3fc;
+}
+
+.guide-step--editor {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+}
+
+.autoelite-role-matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+@media (max-width: 900px) {
+    .autoelite-role-matrix-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.autoelite-role-rule-card {
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.autoelite-role-rule-card.is-admin-card {
+    border-color: rgba(230, 188, 90, 0.3);
+}
+
+.autoelite-role-rule-card.is-editor-card {
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.autoelite-role-rule-card.is-locked-card {
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.role-rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.role-rule-head code {
+    background: #0d1017;
+    color: #cbd5e1;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    word-break: break-all;
+}
+
+.role-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.role-pill--admin {
+    background: rgba(230, 188, 90, 0.16);
+    color: #f4d27a;
+}
+
+.role-pill--editor {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+}
+
+.role-pill--locked {
+    background: rgba(248, 113, 113, 0.16);
+    color: #fca5a5;
+}
+
+.autoelite-role-rule-card h3 {
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+}
+
+.role-rule-list {
+    margin: 0;
+    padding-left: 18px;
+    color: #d4d4d8;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.role-rule-list li {
+    margin-bottom: 6px;
+}
+
+.is-editor-hub .autoelite-section-title h2 .dashicons {
+    color: #0284c7 !important;
 }
 
 .autoelite-hero-banner {
