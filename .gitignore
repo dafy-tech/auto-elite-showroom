@@ -1,7 +1,4 @@
-.vercel
-node_modules/
 .DS_Store
 Thumbs.db
 *.log
 *.zip
-!public/downloads/006-autoelite.zip

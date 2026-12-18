@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://auto-elite-showroom-eight.vercel.app/sitemap.xml

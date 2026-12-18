@@ -1,26 +1,25 @@
-# AutoElite — Luxury Car Showroom Website & WordPress Theme
+# 006 AutoElite — Tema WordPress Dealer Mobil Mewah
 
-Website dealer mobil premium **AutoElite** dengan arsitektur **Semi-Statis + Dinamis**, desain **Mobile-First**, animasi scroll halus GPU-composited, dan optimasi performa kelas **Lighthouse 100**.
+Tema WordPress kustom **006 AutoElite** untuk showroom dealer mobil premium dengan desain mobile-first, performa ringan, animasi scroll halus, dan **AutoElite AI Studio (Gemini API)** terintegrasi di WP Admin.
 
-## Struktur Repository
+## Live Demo (WordPress)
+- **Website Live:** https://auto-elite.infinityfree.me/
 
-- `006-autoelite/` — Tema WordPress siap pasang (CPT `mobil`, `testimoni`, WP Customizer + AI Theme Customizer berbasis Gemini API, REST API `/wp-json/autoelite/v1/*`, SEO JSON-LD, dan full-page HTML caching).
-- `public/` — Output semi-statis produksi untuk preview instan di **Vercel Edge CDN** (`index.html`, `/mobil/`, seluruh halaman detail unit, aset self-hosted WebP/WOFF2/SVG Sprite, `robots.txt`, `sitemap.xml`).
-- `api/` — **Vercel Serverless Functions** (`api/cars.js`, `api/showroom-meta.js`, `api/ajax.js`) yang melayani endpoint dinamis identik dengan REST API WordPress (`/wp-json/autoelite/v1/cars`, `/showroom-meta`, serta form handler).
-- `vercel.json` — Konfigurasi clean URLs, rewrite API, cache aset immutable 1 tahun, dan security headers (HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+## Struktur Folder
+- `006-autoelite/` — Folder tema WordPress siap pasang:
+  - Template utama: `front-page.php`, `header.php`, `footer.php`, `archive-mobil.php`, `single-mobil.php`, `page.php`, `404.php`
+  - Modul backend (`inc/`): CPT Mobil (`cpt-mobil.php`), CPT Testimoni (`cpt-testimoni.php`), WP Customizer (`customizer.php`), AI Studio Gemini API (`ai-assistant.php`), REST API Dinamis (`dynamic-api.php`), SEO & Performa (`seo-performance.php`), Admin Dashboard & Login Style
+  - Komponen tampilan (`template-parts/`): Hero, Kartu Mobil, Simulasi Kredit Interaktif, Promo, Proses Pembelian, Testimoni, FAQ, CTA, Modal Detail & Ulasan, VIP WhatsApp Concierge + Bandingkan Unit + Garasi Favorit
+  - Aset lokal terkompilasi: `css/app.min.css`, `js/main.min.js`, font WOFF2 lokal (`fonts/`), SVG icon sprite & gambar WebP (`images/`)
 
 ## Fitur Utama
+- **AutoElite AI Studio (Gemini API)** di WP Admin (*AI Studio*) untuk mengubah warna, teks, promo, kontak, FAQ, dan menambah unit mobil lewat chat dengan pratinjau live & 1-klik Undo.
+- **Katalog Mobil Dinamis** dengan filter kategori instan, pencarian, merek, rentang harga, sorting, dan REST API `/wp-json/autoelite/v1/cars`.
+- **Simulasi Kredit Interaktif**, **Bandingkan Unit (hingga 3 mobil)**, **Garasi Favorit (Wishlist Drawer)**, **VIP WhatsApp Concierge**, **Live Theme Color Switcher**, dan tombol **Kembali ke Atas (`Ke Atas`)**.
+- **SEO & Aksesibilitas:** Semantic HTML5, JSON-LD (`AutoDealer`, `FAQPage`, `Car`), kontras warna WCAG 2.2 AA/AAA, dan target sentuh mobile minimal `44×44px`.
 
-- **Katalog Dinamis + Filter & Sorting Instan** (pencarian, kategori, merek, rentang harga, urutan, dan sinkronisasi REST API).
-- **Simulasi Kredit Interaktif** (pilihan unit, slider harga OTR, preset DP 20%–50%, tenor 1–5 tahun, langsung kirim estimasi ke WhatsApp).
-- **Bandingkan Unit (Side-by-Side hingga 3 Mobil)** & **Garasi Favorit (Wishlist Drawer)** tersimpan di perangkat pengguna.
-- **VIP WhatsApp Concierge** dengan popover topik cepat & input pesan instan.
-- **Live Theme Color Switcher** + **AI Theme Customizer (Gemini API)** pada WordPress Admin.
-- **Transisi Smooth + Scroll Reveal Bergulir ke Atas + Tombol Kembali ke Atas (Back-to-Top)** dengan cincin progres scroll.
-- **SEO & Aksesibilitas Lengkap**: Semantic HTML5, hierarki heading tunggal `<h1>` -> `<h2>` -> `<h3>`, Open Graph, Canonical, JSON-LD (`AutoDealer`, `FAQPage`, `Car`), kontras WCAG 2.2 AA/AAA, dan target sentuh minimal `44×44px`.
-
-## Cara Pakai di WordPress
-
-1. Kompres folder `006-autoelite/` menjadi `006-autoelite.zip`.
-2. Masuk ke **WP Admin -> Appearance -> Themes -> Add New -> Upload Theme**, lalu aktifkan **006 AutoElite**.
-3. Atur warna, kontak, WhatsApp, dan Gemini API Key lewat **Appearance -> Customize** atau menu **AI Customizer**.
+## Cara Instalasi di WordPress
+1. Kompres folder `006-autoelite/` menjadi `006-autoelite.zip` (atau unggah folder `006-autoelite/` ke `/wp-content/themes/`).
+2. Buka **WP Admin -> Appearance -> Themes -> Activate** pada tema **006 AutoElite**.
+3. Buka **Settings -> Permalinks**, pilih **Post name**, lalu klik **Save Changes**.
+4. Atur konten dan warna lewat **Appearance -> Customize** atau **AI Studio** di sidebar admin.
