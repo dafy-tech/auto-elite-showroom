@@ -1341,7 +1341,7 @@ function autoelite_ai_enqueue_frontend_admin_assets() {
 	);
 	wp_localize_script( 'autoelite-ai-js', 'autoelite_ai_cfg', autoelite_ai_get_js_config() );
 }
-add_action( 'wp_enqueue_scripts', 'autoelite_ai_enqueue_frontend_admin_assets' );
+// Frontend floating AI button intentionally kept disabled so public site stays 100% clean; AI Studio lives strictly inside /wp-admin.
 
 /**
  * Render the Admin-only slide-over AI Editor Drawer on frontend pages.
@@ -1416,7 +1416,7 @@ function autoelite_ai_render_frontend_drawer() {
 	</div>
 	<?php
 }
-add_action( 'wp_footer', 'autoelite_ai_render_frontend_drawer', 90 );
+// Frontend AI drawer intentionally kept disabled; access AutoElite AI Studio cleanly via /wp-admin/admin.php?page=autoelite-ai-studio.
 
 /**
  * Render the full split-screen AutoElite AI Studio page inside WP Admin.

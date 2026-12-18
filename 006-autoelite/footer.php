@@ -155,10 +155,6 @@ $privacy_url = function_exists( 'get_privacy_policy_url' ) && get_privacy_policy
             <button type="button" id="reset-default-color-btn" class="w-full min-h-[40px] py-2 text-center text-xs font-semibold bg-white/10 hover:bg-white/15 rounded-lg text-zinc-200 transition cursor-pointer">
                 <i class="fas fa-undo mr-1" aria-hidden="true"></i> Reset ke Champagne Gold
             </button>
-            <a id="ae-open-ai-studio-link" href="<?php echo esc_url( admin_url( 'admin.php?page=autoelite-ai-studio' ) ); ?>" class="mt-2 w-full min-h-[40px] py-2 px-3 rounded-lg bg-gold text-[#0f1117] font-bold text-xs flex items-center justify-center gap-1.5 hover:opacity-95 transition">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>
-                <span>Buka AI Studio (Gemini)</span>
-            </a>
         </div>
     </div>
 

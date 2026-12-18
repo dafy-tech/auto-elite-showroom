@@ -31,6 +31,9 @@ if ( ! function_exists( 'autoelite_theme_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'autoelite_theme_setup' );
 
+// Keep the public frontend 100% clean without the WordPress admin bar (admin UI only shows inside /wp-admin)
+add_filter( 'show_admin_bar', '__return_false' );
+
 function autoelite_hex_to_rgb( $hex ) {
     $hex = ltrim( trim( (string) $hex ), '#' );
     if ( strlen( $hex ) === 3 ) {
