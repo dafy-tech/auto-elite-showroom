@@ -83,25 +83,34 @@ function autoelite_custom_login_styles() {
 			--ae-editor-accent: #38bdf8;
 			--ae-editor-on-primary: #ffffff;
 		}
+		html {
+			height: auto !important;
+			min-height: 100% !important;
+			background: #0d0f14 !important;
+		}
 		body.login {
 			background: radial-gradient(circle at 20% 15%, rgba(200, 150, 46, 0.14), transparent 46%),
 			            linear-gradient(160deg, #0b0d12 0%, #121620 55%, #0d0f14 100%) !important;
+			background-attachment: fixed !important;
 			font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 			color: #e4e4e7 !important;
+			height: auto !important;
 			min-height: 100vh !important;
 			display: flex !important;
 			flex-direction: column !important;
-			justify-content: center !important;
+			justify-content: flex-start !important;
+			box-sizing: border-box !important;
 			transition: background 0.3s ease;
 		}
 		body.login.ae-portal-mode-editor {
 			background: radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.16), transparent 46%),
 			            linear-gradient(160deg, #090e18 0%, #0f172a 55%, #0b1120 100%) !important;
+			background-attachment: fixed !important;
 		}
 		body.login #login {
 			width: 100% !important;
 			max-width: 448px !important;
-			padding: 28px 18px !important;
+			padding: 36px 18px 32px !important;
 			margin: auto !important;
 			box-sizing: border-box !important;
 		}
