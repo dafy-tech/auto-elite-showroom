@@ -396,6 +396,7 @@ function autoelite_guard_editor_direct_admin_urls() {
 	}
 }
 add_action( 'admin_init', 'autoelite_guard_editor_direct_admin_urls', 1 );
+add_action( 'admin_page_access_denied', 'autoelite_guard_editor_direct_admin_urls', 1 );
 
 /**
  * Tailor sidebar menu for Editor so only showroom operational menus appear,
