@@ -225,10 +225,15 @@ function autoelite_enforce_login_portal_rules( $user, $username, $password ) {
 	$is_editor = autoelite_is_site_editor( $user );
 
 	if ( ! $is_admin && ! $is_editor ) {
-		return new WP_Error(
-			'ae_role_blocked',
-			__( '<strong>Akses Ditolak:</strong> Role akun Anda tidak memiliki izin masuk ke panel pengelolaan showroom AutoElite.', 'autoelite' )
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'ae_portal_mismatch' => 'blocked',
+				),
+				wp_login_url()
+			)
 		);
+		exit;
 	}
 
 	if ( ! isset( $_POST['ae_login_portal'] ) ) {
@@ -237,18 +242,32 @@ function autoelite_enforce_login_portal_rules( $user, $username, $password ) {
 
 	$portal = sanitize_key( wp_unslash( $_POST['ae_login_portal'] ) );
 
+	// Redirect cleanly instead of returning WP_Error so valid credentials on the
+	// wrong portal tab NEVER trigger wp_login_failed / Loginizer IP lockouts.
 	if ( 'admin' === $portal && ! $is_admin ) {
-		return new WP_Error(
-			'ae_portal_mismatch_editor',
-			__( '<strong>Salah Portal Login:</strong> Akun ini terdaftar sebagai <strong>Editor</strong>. Silakan pilih tab <strong>Portal Editor</strong> di atas lalu masuk kembali.', 'autoelite' )
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'portal'             => 'editor',
+					'ae_portal_mismatch' => 'editor',
+				),
+				wp_login_url()
+			)
 		);
+		exit;
 	}
 
 	if ( 'editor' === $portal && $is_admin ) {
-		return new WP_Error(
-			'ae_portal_mismatch_admin',
-			__( '<strong>Salah Portal Login:</strong> Akun ini terdaftar sebagai <strong>Administrator</strong>. Silakan pilih tab <strong>Portal Admin</strong> di atas lalu masuk kembali.', 'autoelite' )
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'portal'             => 'admin',
+					'ae_portal_mismatch' => 'admin',
+				),
+				wp_login_url()
+			)
 		);
+		exit;
 	}
 
 	return $user;

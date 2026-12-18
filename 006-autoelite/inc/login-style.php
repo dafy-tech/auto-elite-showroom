@@ -20,20 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Resolve the active login portal tab ('admin' or 'editor').
  *
- * Respects mismatch errors first so users redirected from a wrong portal
- * automatically land on the matching tab, then POST/GET parameters.
+ * Respects portal mismatch redirects first so users sent back from a wrong tab
+ * automatically land on their matching portal tab, then POST/GET parameters.
  *
  * @return string 'admin'|'editor'
  */
 function autoelite_get_active_login_portal() {
-	global $errors;
-
-	if ( isset( $errors ) && is_wp_error( $errors ) ) {
-		if ( in_array( 'ae_portal_mismatch_editor', $errors->get_error_codes(), true ) ) {
-			return 'editor';
-		}
-		if ( in_array( 'ae_portal_mismatch_admin', $errors->get_error_codes(), true ) ) {
-			return 'admin';
+	if ( isset( $_GET['ae_portal_mismatch'] ) ) {
+		$mismatch = sanitize_key( wp_unslash( $_GET['ae_portal_mismatch'] ) );
+		if ( in_array( $mismatch, array( 'admin', 'editor' ), true ) ) {
+			return $mismatch;
 		}
 	}
 
@@ -64,6 +60,10 @@ function autoelite_is_standard_login_view() {
 	return '' === $action || 'login' === $action;
 }
 
+/**
+ * Print high-specificity dark luxury login styles AFTER WordPress 7.x login.min.css
+ * via login_head (priority 999) so core styles never revert form cards to white.
+ */
 function autoelite_custom_login_styles() {
 	$primary      = get_theme_mod( 'autoelite_primary_color', '#c8962e' );
 	$hover        = get_theme_mod( 'autoelite_primary_hover', '#a8791d' );
@@ -84,291 +84,356 @@ function autoelite_custom_login_styles() {
 			--ae-editor-on-primary: #ffffff;
 		}
 		body.login {
-			background: radial-gradient(circle at 20% 15%, rgba(200, 150, 46, 0.13), transparent 46%),
-			            linear-gradient(160deg, #0b0d12 0%, #121620 55%, #0d0f14 100%);
-			font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-			color: #e4e4e7;
-			min-height: 100vh;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
+			background: radial-gradient(circle at 20% 15%, rgba(200, 150, 46, 0.14), transparent 46%),
+			            linear-gradient(160deg, #0b0d12 0%, #121620 55%, #0d0f14 100%) !important;
+			font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+			color: #e4e4e7 !important;
+			min-height: 100vh !important;
+			display: flex !important;
+			flex-direction: column !important;
+			justify-content: center !important;
 			transition: background 0.3s ease;
 		}
 		body.login.ae-portal-mode-editor {
-			background: radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.14), transparent 46%),
-			            linear-gradient(160deg, #090e18 0%, #0f172a 55%, #0b1120 100%);
+			background: radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.16), transparent 46%),
+			            linear-gradient(160deg, #090e18 0%, #0f172a 55%, #0b1120 100%) !important;
 		}
-		#login {
-			width: 100%;
-			max-width: 460px;
-			padding: 24px 16px;
-			margin: auto;
-			box-sizing: border-box;
+		body.login #login {
+			width: 100% !important;
+			max-width: 448px !important;
+			padding: 28px 18px !important;
+			margin: auto !important;
+			box-sizing: border-box !important;
 		}
-		.login h1 {
-			margin-bottom: 16px;
+		body.login #login h1 {
+			text-align: center !important;
+			margin: 0 0 18px 0 !important;
 		}
-		.login h1 a {
+		body.login #login h1 a {
 			<?php if ( ! empty( $logo_light ) ) : ?>
-			background-image: url('<?php echo esc_url( $logo_light ); ?>');
-			background-size: contain;
-			background-position: center;
-			width: 240px;
-			height: 64px;
-			text-indent: -9999px;
+			background-image: url('<?php echo esc_url( $logo_light ); ?>') !important;
+			background-size: contain !important;
+			background-position: center !important;
+			background-repeat: no-repeat !important;
+			width: 240px !important;
+			height: 64px !important;
+			text-indent: -9999px !important;
 			<?php else : ?>
-			background-image: none;
-			width: auto;
-			height: auto;
-			text-indent: 0;
-			font-family: 'Playfair Display', Georgia, serif;
-			font-size: 30px;
-			font-weight: 700;
-			letter-spacing: 0.04em;
-			color: var(--ae-login-accent);
-			text-decoration: none;
+			background-image: none !important;
+			width: auto !important;
+			height: auto !important;
+			text-indent: 0 !important;
+			font-family: 'Playfair Display', Georgia, serif !important;
+			font-size: 34px !important;
+			font-weight: 700 !important;
+			letter-spacing: 0.04em !important;
+			line-height: 1.2 !important;
+			color: var(--ae-login-accent) !important;
+			text-decoration: none !important;
 			<?php endif; ?>
-			margin: 0 auto;
-			display: inline-block;
+			margin: 0 auto !important;
+			display: inline-block !important;
+			box-shadow: none !important;
 		}
-		.login h1 a:focus-visible {
-			outline: 2px solid var(--ae-login-accent);
-			outline-offset: 4px;
-			border-radius: 8px;
-			box-shadow: none;
+		body.login.ae-portal-mode-editor #login h1 a {
+			color: var(--ae-editor-accent) !important;
+		}
+		body.login #login h1 a:focus-visible {
+			outline: 2px solid var(--ae-login-accent) !important;
+			outline-offset: 4px !important;
+			border-radius: 8px !important;
 		}
 
 		/* Dual-Portal Switcher Card */
 		.ae-portal-box {
-			background: #151923;
-			border: 1px solid rgba(255, 255, 255, 0.1);
-			border-radius: 18px;
-			padding: 14px;
-			margin-bottom: 12px;
-			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+			background: #151923 !important;
+			border: 1px solid rgba(255, 255, 255, 0.12) !important;
+			border-radius: 18px !important;
+			padding: 14px !important;
+			margin: 0 0 12px 0 !important;
+			box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38) !important;
+			box-sizing: border-box !important;
+		}
+		body.login.ae-portal-mode-editor .ae-portal-box {
+			border-color: rgba(56, 189, 248, 0.3) !important;
 		}
 		.ae-portal-tabs {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 8px;
-			background: #0d1017;
-			border: 1px solid rgba(255, 255, 255, 0.08);
-			border-radius: 13px;
-			padding: 5px;
+			display: grid !important;
+			grid-template-columns: 1fr 1fr !important;
+			gap: 8px !important;
+			background: #0d1017 !important;
+			border: 1px solid rgba(255, 255, 255, 0.08) !important;
+			border-radius: 13px !important;
+			padding: 5px !important;
 		}
 		.ae-portal-tab {
-			appearance: none;
-			border: 1px solid transparent;
-			background: transparent;
-			color: #a1a1aa;
-			border-radius: 10px;
-			padding: 10px 12px;
-			min-height: 46px;
-			cursor: pointer;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: center;
-			gap: 2px;
-			text-align: center;
-			font-family: inherit;
-			transition: all 0.2s ease;
+			appearance: none !important;
+			border: 1px solid transparent !important;
+			background: transparent !important;
+			color: #a1a1aa !important;
+			border-radius: 10px !important;
+			padding: 10px 12px !important;
+			min-height: 48px !important;
+			cursor: pointer !important;
+			display: flex !important;
+			flex-direction: column !important;
+			align-items: center !important;
+			justify-content: center !important;
+			gap: 2px !important;
+			text-align: center !important;
+			font-family: inherit !important;
+			transition: all 0.2s ease !important;
 		}
 		.ae-portal-tab:hover {
-			color: #f8fafc;
-			background: rgba(255, 255, 255, 0.04);
+			color: #f8fafc !important;
+			background: rgba(255, 255, 255, 0.05) !important;
 		}
 		.ae-portal-tab:focus-visible {
-			outline: 2px solid var(--ae-login-accent);
-			outline-offset: 2px;
+			outline: 2px solid var(--ae-login-accent) !important;
+			outline-offset: 2px !important;
 		}
 		.ae-portal-tab-title {
-			font-size: 13px;
-			font-weight: 700;
-			line-height: 1.2;
+			font-size: 13px !important;
+			font-weight: 700 !important;
+			line-height: 1.25 !important;
 		}
 		.ae-portal-tab-sub {
-			font-size: 11px;
-			font-weight: 500;
-			opacity: 0.85;
+			font-size: 11px !important;
+			font-weight: 500 !important;
+			opacity: 0.88 !important;
 		}
 		.ae-portal-tab[data-portal="admin"].is-active {
-			background: rgba(200, 150, 46, 0.16);
-			border-color: rgba(230, 188, 90, 0.45);
-			color: #f4d27a;
+			background: rgba(200, 150, 46, 0.18) !important;
+			border-color: rgba(230, 188, 90, 0.5) !important;
+			color: #f4d27a !important;
 		}
 		.ae-portal-tab[data-portal="editor"].is-active {
-			background: rgba(56, 189, 248, 0.16);
-			border-color: rgba(56, 189, 248, 0.45);
-			color: #7dd3fc;
+			background: rgba(56, 189, 248, 0.18) !important;
+			border-color: rgba(56, 189, 248, 0.5) !important;
+			color: #7dd3fc !important;
 		}
 		.ae-portal-scope {
-			margin-top: 10px;
-			padding: 10px 12px;
-			border-radius: 11px;
-			background: rgba(255, 255, 255, 0.03);
-			border: 1px solid rgba(255, 255, 255, 0.06);
-			font-size: 12px;
-			line-height: 1.5;
-			color: #cbd5e1;
+			margin-top: 10px !important;
+			padding: 11px 13px !important;
+			border-radius: 12px !important;
+			background: rgba(255, 255, 255, 0.035) !important;
+			border: 1px solid rgba(255, 255, 255, 0.07) !important;
+			font-size: 12.5px !important;
+			line-height: 1.55 !important;
+			color: #d4d4d8 !important;
 		}
 		.ae-portal-scope-head {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 8px;
-			margin-bottom: 4px;
+			display: flex !important;
+			flex-wrap: wrap !important;
+			align-items: center !important;
+			justify-content: space-between !important;
+			gap: 6px 10px !important;
+			margin-bottom: 6px !important;
 		}
 		.ae-portal-badge {
-			display: inline-block;
-			font-size: 10px;
-			font-weight: 700;
-			letter-spacing: 0.06em;
-			text-transform: uppercase;
-			padding: 2px 8px;
-			border-radius: 999px;
-			background: rgba(230, 188, 90, 0.16);
-			color: #f4d27a;
+			display: inline-block !important;
+			font-size: 10.5px !important;
+			font-weight: 700 !important;
+			letter-spacing: 0.05em !important;
+			text-transform: uppercase !important;
+			padding: 3px 9px !important;
+			border-radius: 999px !important;
+			background: rgba(230, 188, 90, 0.18) !important;
+			color: #f4d27a !important;
 		}
 		body.login.ae-portal-mode-editor .ae-portal-badge {
-			background: rgba(56, 189, 248, 0.16);
-			color: #7dd3fc;
+			background: rgba(56, 189, 248, 0.18) !important;
+			color: #7dd3fc !important;
 		}
 		.ae-portal-flow-note {
-			font-size: 11px;
-			color: #94a3b8;
+			font-size: 11.5px !important;
+			color: #cbd5e1 !important;
 		}
 
-		.login form {
-			background: #151923;
-			border: 1px solid rgba(255, 255, 255, 0.1);
-			border-radius: 20px;
-			padding: 28px 26px;
-			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-			margin-top: 0;
+		/* Portal Mismatch Alert Banner */
+		.ae-portal-mismatch-alert {
+			background: #221318 !important;
+			border: 1px solid rgba(239, 68, 68, 0.35) !important;
+			border-left: 4px solid #ef4444 !important;
+			border-radius: 12px !important;
+			color: #fecaca !important;
+			padding: 12px 14px !important;
+			margin: 0 0 12px 0 !important;
+			font-size: 13px !important;
+			line-height: 1.5 !important;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
 		}
-		body.login.ae-portal-mode-editor .login form {
-			border-color: rgba(56, 189, 248, 0.25);
+		.ae-portal-mismatch-alert strong {
+			color: #ffffff !important;
 		}
-		.login form label {
-			color: #d4d4d8;
-			font-size: 13px;
-			font-weight: 600;
-			margin-bottom: 6px;
-			display: inline-block;
+
+		/* Override WordPress 7.x White Login Form & Notices */
+		body.login #loginform,
+		body.login #lostpasswordform,
+		body.login form {
+			background: #151923 !important;
+			border: 1px solid rgba(255, 255, 255, 0.12) !important;
+			border-radius: 20px !important;
+			padding: 26px 24px !important;
+			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48) !important;
+			margin-top: 0 !important;
+			color: #e4e4e7 !important;
+			box-sizing: border-box !important;
 		}
-		.login form .input,
-		.login input[type="text"],
-		.login input[type="password"] {
-			background: #0d1017;
-			border: 1px solid rgba(255, 255, 255, 0.14);
-			border-radius: 12px;
-			color: #f8fafc;
-			font-size: 15px;
-			padding: 10px 14px;
-			box-shadow: none;
-			transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		body.login.ae-portal-mode-editor #loginform,
+		body.login.ae-portal-mode-editor form {
+			border-color: rgba(56, 189, 248, 0.3) !important;
 		}
-		.login form .input:focus,
-		.login input[type="text"]:focus,
-		.login input[type="password"]:focus {
-			border-color: var(--ae-login-accent);
-			box-shadow: 0 0 0 3px rgba(200, 150, 46, 0.22);
+		body.login #loginform label,
+		body.login #lostpasswordform label {
+			color: #e4e4e7 !important;
+			font-size: 13px !important;
+			font-weight: 600 !important;
+			margin-bottom: 6px !important;
+			display: inline-block !important;
 		}
-		body.login.ae-portal-mode-editor .login form .input:focus,
-		body.login.ae-portal-mode-editor .login input[type="text"]:focus,
-		body.login.ae-portal-mode-editor .login input[type="password"]:focus {
-			border-color: var(--ae-editor-accent);
-			box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+		body.login #loginform .input,
+		body.login #loginform input[type="text"],
+		body.login #loginform input[type="password"],
+		body.login #lostpasswordform input[type="text"] {
+			background: #0d1017 !important;
+			border: 1px solid rgba(255, 255, 255, 0.18) !important;
+			border-radius: 12px !important;
+			color: #f8fafc !important;
+			font-size: 15px !important;
+			padding: 10px 14px !important;
+			min-height: 44px !important;
+			box-shadow: none !important;
+			transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 		}
-		.login .button.wp-hide-pw {
-			color: #a1a1aa;
-			top: 3px;
+		body.login #loginform .input:focus,
+		body.login #loginform input[type="text"]:focus,
+		body.login #loginform input[type="password"]:focus {
+			border-color: var(--ae-login-accent) !important;
+			box-shadow: 0 0 0 3px rgba(200, 150, 46, 0.24) !important;
 		}
-		.login .button.wp-hide-pw:hover {
-			color: var(--ae-login-accent);
+		body.login.ae-portal-mode-editor #loginform .input:focus,
+		body.login.ae-portal-mode-editor #loginform input[type="text"]:focus,
+		body.login.ae-portal-mode-editor #loginform input[type="password"]:focus {
+			border-color: var(--ae-editor-accent) !important;
+			box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24) !important;
 		}
-		.login .forgetmenot label {
-			color: #a1a1aa;
-			font-weight: 500;
+		body.login .button.wp-hide-pw {
+			color: #cbd5e1 !important;
+			background: transparent !important;
+			border: none !important;
+			top: 3px !important;
 		}
-		.wp-core-ui .button-primary {
-			background: var(--ae-login-primary);
-			border-color: var(--ae-login-primary);
-			color: var(--ae-login-on-primary);
-			font-weight: 700;
-			font-size: 14px;
-			border-radius: 12px;
-			padding: 6px 20px;
-			min-height: 44px;
-			width: 100%;
-			margin-top: 12px;
-			text-shadow: none;
-			box-shadow: none;
-			transition: background-color 0.2s ease, border-color 0.2s ease;
+		body.login .button.wp-hide-pw:hover {
+			color: var(--ae-login-accent) !important;
 		}
-		.wp-core-ui .button-primary:hover,
-		.wp-core-ui .button-primary:focus {
-			background: var(--ae-login-hover);
-			border-color: var(--ae-login-hover);
-			color: var(--ae-login-on-primary);
+		body.login .forgetmenot {
+			float: none !important;
+			margin-bottom: 12px !important;
 		}
-		body.login.ae-portal-mode-editor .wp-core-ui .button-primary {
-			background: var(--ae-editor-primary);
-			border-color: var(--ae-editor-primary);
-			color: var(--ae-editor-on-primary);
+		body.login .forgetmenot label {
+			color: #cbd5e1 !important;
+			font-weight: 500 !important;
 		}
-		body.login.ae-portal-mode-editor .wp-core-ui .button-primary:hover,
-		body.login.ae-portal-mode-editor .wp-core-ui .button-primary:focus {
-			background: var(--ae-editor-hover);
-			border-color: var(--ae-editor-hover);
-			color: var(--ae-editor-on-primary);
+		body.login input[type="checkbox"] {
+			background: #0d1017 !important;
+			border-color: rgba(255, 255, 255, 0.3) !important;
 		}
-		.login #nav,
-		.login #backtoblog {
-			text-align: center;
-			padding: 0;
-			margin: 14px 0 0;
+		body.login.wp-core-ui #wp-submit.button-primary,
+		body.login.wp-core-ui .button-primary {
+			background: var(--ae-login-primary) !important;
+			border: 1px solid var(--ae-login-primary) !important;
+			color: var(--ae-login-on-primary) !important;
+			font-weight: 700 !important;
+			font-size: 14px !important;
+			border-radius: 12px !important;
+			padding: 8px 20px !important;
+			min-height: 46px !important;
+			width: 100% !important;
+			margin-top: 8px !important;
+			float: none !important;
+			text-shadow: none !important;
+			box-shadow: none !important;
+			transition: background-color 0.2s ease, border-color 0.2s ease !important;
 		}
-		.login #nav a,
-		.login #backtoblog a {
-			color: #a1a1aa;
-			font-size: 13px;
-			transition: color 0.2s ease;
+		body.login.wp-core-ui #wp-submit.button-primary:hover,
+		body.login.wp-core-ui #wp-submit.button-primary:focus {
+			background: var(--ae-login-hover) !important;
+			border-color: var(--ae-login-hover) !important;
+			color: var(--ae-login-on-primary) !important;
 		}
-		.login #nav a:hover,
-		.login #backtoblog a:hover {
-			color: var(--ae-login-accent);
+		body.login.ae-portal-mode-editor.wp-core-ui #wp-submit.button-primary,
+		body.login.ae-portal-mode-editor.wp-core-ui .button-primary {
+			background: var(--ae-editor-primary) !important;
+			border-color: var(--ae-editor-primary) !important;
+			color: var(--ae-editor-on-primary) !important;
 		}
-		body.login.ae-portal-mode-editor .login #nav a:hover,
-		body.login.ae-portal-mode-editor .login #backtoblog a:hover {
-			color: var(--ae-editor-accent);
+		body.login.ae-portal-mode-editor.wp-core-ui #wp-submit.button-primary:hover,
+		body.login.ae-portal-mode-editor.wp-core-ui #wp-submit.button-primary:focus {
+			background: var(--ae-editor-hover) !important;
+			border-color: var(--ae-editor-hover) !important;
+			color: var(--ae-editor-on-primary) !important;
 		}
-		.login .message,
-		.login .notice,
-		.login .success {
-			background: #151923;
-			border-left: 4px solid var(--ae-login-accent);
-			border-radius: 12px;
-			color: #e4e4e7;
-			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+		body.login #nav,
+		body.login #backtoblog {
+			text-align: center !important;
+			padding: 0 !important;
+			margin: 14px 0 0 !important;
 		}
-		.login #login_error {
-			background: #221318;
-			border-left: 4px solid #ef4444;
-			border-radius: 12px;
-			color: #fecaca;
+		body.login #nav a,
+		body.login #backtoblog a {
+			color: #cbd5e1 !important;
+			font-size: 13px !important;
+			text-decoration: none !important;
+			transition: color 0.2s ease !important;
 		}
-		.login .privacy-policy-page-link a {
-			color: #9ca3af;
+		body.login #nav a:hover,
+		body.login #backtoblog a:hover {
+			color: var(--ae-login-accent) !important;
 		}
-		.language-switcher {
-			display: none;
+		body.login.ae-portal-mode-editor #nav a:hover,
+		body.login.ae-portal-mode-editor #backtoblog a:hover {
+			color: var(--ae-editor-accent) !important;
+		}
+		body.login .message,
+		body.login .notice,
+		body.login .success {
+			background: #151923 !important;
+			border: 1px solid rgba(255, 255, 255, 0.1) !important;
+			border-left: 4px solid var(--ae-login-accent) !important;
+			border-radius: 12px !important;
+			color: #f1f5f9 !important;
+			padding: 12px 14px !important;
+			margin: 0 0 12px 0 !important;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+		}
+		body.login.ae-portal-mode-editor .message,
+		body.login.ae-portal-mode-editor .notice,
+		body.login.ae-portal-mode-editor .success {
+			border-left-color: var(--ae-editor-accent) !important;
+		}
+		body.login #login_error {
+			background: #221318 !important;
+			border: 1px solid rgba(239, 68, 68, 0.35) !important;
+			border-left: 4px solid #ef4444 !important;
+			border-radius: 12px !important;
+			color: #fecaca !important;
+			padding: 12px 14px !important;
+			margin: 0 0 12px 0 !important;
+		}
+		body.login #login_error a {
+			color: #fde68a !important;
+		}
+		body.login .privacy-policy-page-link a {
+			color: #9ca3af !important;
+		}
+		body.login .language-switcher {
+			display: none !important;
 		}
 	</style>
 	<?php
 }
-add_action( 'login_enqueue_scripts', 'autoelite_custom_login_styles' );
+add_action( 'login_head', 'autoelite_custom_login_styles', 999 );
 
 /**
  * Add body class reflecting the active login portal tab.
@@ -386,7 +451,7 @@ function autoelite_login_portal_body_class( $classes ) {
 add_filter( 'login_body_class', 'autoelite_login_portal_body_class' );
 
 /**
- * Render the Dual-Portal Selector card above the native login form.
+ * Render the Dual-Portal Selector card (and any wrong-portal alert) above the login form.
  *
  * @param string $message Existing WordPress login message HTML.
  * @return string
@@ -403,6 +468,16 @@ function autoelite_render_login_portal_switcher( $message ) {
 	$scope_copy  = $is_editor
 		? 'Untuk Tim Sales & Staf Konten: tambah/edit katalog mobil, moderasi testimoni, edit promo & teks tampilan, serta AI Studio mode konten.'
 		: 'Untuk Pemilik & Super Admin: kelola sistem, akun pengguna & role, plugin, tema, Gemini API Key, Custom CSS, dan seluruh data showroom.';
+
+	$mismatch      = isset( $_GET['ae_portal_mismatch'] ) ? sanitize_key( wp_unslash( $_GET['ae_portal_mismatch'] ) ) : '';
+	$mismatch_html = '';
+	if ( 'admin' === $mismatch ) {
+		$mismatch_html = '<div class="ae-portal-mismatch-alert" role="alert"><strong>Salah Portal Login:</strong> Akun Anda terdaftar sebagai <strong>Administrator</strong>. Tab telah otomatis dipindahkan ke <strong>Portal Admin</strong> &mdash; silakan masuk kembali.</div>';
+	} elseif ( 'editor' === $mismatch ) {
+		$mismatch_html = '<div class="ae-portal-mismatch-alert" role="alert"><strong>Salah Portal Login:</strong> Akun Anda terdaftar sebagai <strong>Editor</strong>. Tab telah otomatis dipindahkan ke <strong>Portal Editor</strong> &mdash; silakan masuk kembali.</div>';
+	} elseif ( 'blocked' === $mismatch ) {
+		$mismatch_html = '<div class="ae-portal-mismatch-alert" role="alert"><strong>Akses Ditolak:</strong> Role akun Anda tidak memiliki izin masuk ke panel pengelolaan showroom AutoElite.</div>';
+	}
 
 	ob_start();
 	?>
@@ -440,7 +515,7 @@ function autoelite_render_login_portal_switcher( $message ) {
 		</div>
 	</div>
 	<?php
-	return ob_get_clean() . $message;
+	return ob_get_clean() . $mismatch_html . $message;
 }
 add_filter( 'login_message', 'autoelite_render_login_portal_switcher', 5 );
 
@@ -513,6 +588,7 @@ function autoelite_login_portal_script() {
 				try {
 					var url = new URL(window.location.href);
 					url.searchParams.set('portal', active);
+					url.searchParams.delete('ae_portal_mismatch');
 					window.history.replaceState({}, '', url.toString());
 				} catch (e) {}
 			}
